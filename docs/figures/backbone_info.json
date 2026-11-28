@@ -1,0 +1,10 @@
+{
+  "mobilenet_v2": {
+    "constructor": "torchvision.models.mobilenet_v2(weights=MobileNet_V2_Weights.IMAGENET1K_V1)",
+    "num_feature_modules": 19
+  },
+  "efficientnet_b0": {
+    "constructor": "torchvision.models.efficientnet_b0(weights=EfficientNet_B0_Weights.IMAGENET1K_V1, stochastic_depth_prob=0.0)",
+    "num_feature_modules": 9
+  }
+}

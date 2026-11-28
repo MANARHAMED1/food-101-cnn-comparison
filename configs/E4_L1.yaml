@@ -1,0 +1,11 @@
+# E4_L1 -- MobileNetV2, ImageNet V1, fine-tune features[17:19] + head
+experiment:
+  id: E4
+  name: e4_mobilenet_v2_finetune_l1
+  family: mobilenet_v2
+  init: imagenet_v1
+  mode: finetune
+  level: L1
+  notes: >-
+    Fine-tuning level L1: features[17:19] + head. Two AdamW groups
+    (backbone 1e-4, head 1e-3). BN running statistics stay frozen.

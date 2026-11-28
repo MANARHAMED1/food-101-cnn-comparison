@@ -1,0 +1,50 @@
+# ---------------------------------------------------------------------------
+# Food-101 experiment repository -- ignored artefacts
+# ---------------------------------------------------------------------------
+# Training outputs (checkpoints, logs, metrics, resolved configs)
+outputs/
+runs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual environment (lives outside the repo normally, but be safe)
+.venv/
+venv/
+
+# Local scratch space (probes, verification temporaries)
+.tmp/
+
+# Local Python tooling cache
+.pip-cache/
+
+# Dashboard verification screenshots and snapshots
+dashboard/.cache/
+
+# Streamlit secrets (never commit)
+.streamlit/secrets.toml
+
+# Local logs
+*.log
+
+# PDF exports embed local absolute paths; Markdown sources are committed
+Food101_Hardware_Feasibility_Audit.pdf
+docs/DASHBOARD_FULL_REPORT.pdf
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+*~
+
+# ---------------------------------------------------------------------------
+# Deliberately NOT ignored -- these are evidence and must be versioned:
+#   docs/*.csv, docs/*.txt, docs/*.md, docs/*.png   (Phase 0 / Phase 1 reports)
+#   data/splits/splits.csv                          (canonical working manifest)
+#   configs/*.yaml                                  (experiment definitions)
+# ---------------------------------------------------------------------------

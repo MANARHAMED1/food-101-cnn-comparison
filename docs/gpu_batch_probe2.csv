@@ -1,0 +1,31 @@
+model,mode,R,precision,batch,status,detail
+mobilenet_v2,scratch,128,FP32,96,OK,2416MiB alloc / 2696MiB rsv
+mobilenet_v2,scratch,128,FP32,112,OK,2822MiB alloc / 3140MiB rsv
+mobilenet_v2,scratch,128,FP32,128,OK,3187MiB alloc / 3528MiB rsv
+mobilenet_v2,scratch,128,FP32,160,OOM,CUDA out of memory. Tried to allocate 24.00 MiB. GPU 0 has a total capacity of 4.00 GiB of which 0 bytes is fr
+mobilenet_v2,scratch,128,AMP,160,OK,2060MiB alloc / 2260MiB rsv
+mobilenet_v2,scratch,128,AMP,192,OK,2437MiB alloc / 2722MiB rsv
+mobilenet_v2,scratch,128,AMP,224,OK,2853MiB alloc / 3192MiB rsv
+mobilenet_v2,scratch,160,FP32,48,OK,1955MiB alloc / 2174MiB rsv
+mobilenet_v2,scratch,160,FP32,56,OK,2283MiB alloc / 2528MiB rsv
+mobilenet_v2,scratch,160,FP32,64,OK,2588MiB alloc / 2862MiB rsv
+mobilenet_v2,scratch,160,FP32,80,OK,3196MiB alloc / 3508MiB rsv
+mobilenet_v2,scratch,160,FP32,96,OOM,CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 4.00 GiB of which 0 bytes is fr
+mobilenet_v2,scratch,224,FP32,32,OK,2506MiB alloc / 2806MiB rsv
+mobilenet_v2,scratch,224,FP32,40,OK,3118MiB alloc / 3498MiB rsv
+mobilenet_v2,scratch,224,FP32,48,OOM,CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 4.00 GiB of which 0 bytes is fr
+e1,scratch,128,FP32,192,OK,2112MiB alloc / 3000MiB rsv
+e1,scratch,128,FP32,224,OK,2457MiB alloc / 3128MiB rsv
+e1,scratch,128,FP32,256,OK,2804MiB alloc / 3092MiB rsv
+e1,scratch,128,FP32,320,OK,1602MiB alloc / 1910MiB rsv
+efficientnet_b0,finetune,128,FP32,48,OK,1475MiB alloc / 1606MiB rsv
+efficientnet_b0,finetune,128,FP32,64,OK,1860MiB alloc / 2046MiB rsv
+efficientnet_b0,finetune,128,FP32,80,OK,2293MiB alloc / 2580MiB rsv
+efficientnet_b0,finetune,160,FP32,32,OK,1505MiB alloc / 1650MiB rsv
+efficientnet_b0,finetune,160,FP32,40,OK,1881MiB alloc / 2042MiB rsv
+efficientnet_b0,finetune,160,FP32,48,OK,2214MiB alloc / 2466MiB rsv
+efficientnet_b0,finetune,160,AMP,48,OK,1152MiB alloc / 1280MiB rsv
+efficientnet_b0,finetune,160,AMP,64,OK,1508MiB alloc / 1670MiB rsv
+efficientnet_b0,finetune,224,FP32,16,OK,1452MiB alloc / 1626MiB rsv
+efficientnet_b0,finetune,224,FP32,24,OK,2149MiB alloc / 2424MiB rsv
+efficientnet_b0,finetune,224,FP32,32,OK,2837MiB alloc / 3230MiB rsv

@@ -1,0 +1,97 @@
+======================================================================
+1. METADATA CONSISTENCY
+======================================================================
+classes.txt entries : 101
+labels.txt entries  : 101
+len match           : True
+classes unique      : True
+image folders       : 101
+folders == classes.txt (as sets): True
+  in classes.txt but no folder  : none
+  folder but not in classes.txt : none
+train.txt entries   : 75750
+test.txt entries    : 25250
+overlap train/test  : 0
+images on disk      : 101000
+train+test          : 101000
+official == disk    : True
+  on disk, not in official lists : 0
+  in official lists, not on disk : 0
+per-class train histogram : {750: 101}
+per-class test  histogram : {250: 101}
+classes present in train   : 101
+classes present in test    : 101
+train.json classes  : 101  total images: 75750
+test.json  classes  : 101  total images: 25250
+train.json == train.txt : True
+test.json  == test.txt  : True
+  train json-only ids   : 0 | txt-only ids: 0
+
+======================================================================
+2. IMAGE DIMENSIONS AND GEOMETRY (measured from decoded files)
+======================================================================
+rows in dimensions csv : 101000
+decoded images        : 101000
+format counts         : {'JPEG': 101000}
+mode counts           : {'RGB': 100997, 'L': 3}
+
+width  : min 193  p1 306  p5 384  median 512  mean 495.8  p95 512  max 512
+height : min 122  p1 288  p5 341  median 512  mean 475.4  p95 512  max 512
+distinct (w,h) pairs  : 464
+top 10 exact resolutions:
+   512x512  :  62206  (61.59 %)
+   512x384  :  14791  (14.64 %)
+   384x512  :   6518  ( 6.45 %)
+   382x512  :   2879  ( 2.85 %)
+   512x382  :   2512  ( 2.49 %)
+   512x341  :   1508  ( 1.49 %)
+   512x306  :   1031  ( 1.02 %)
+   512x289  :    911  ( 0.90 %)
+   512x288  :    890  ( 0.88 %)
+   511x512  :    543  ( 0.54 %)
+
+aspect ratio (w/h): min 0.377  p5 0.750  median 1.000  mean 1.072  p95 1.501  max 4.197
+  landscape (ar>1.02) :  25683 (25.43 %)
+  square    (0.98-1.02):  63485 (62.86 %)
+  portrait  (ar<0.98) :  11832 (11.71 %)
+
+short-side (min(w,h)) distribution — governs upscaling cost:
+  short side < 112 px :      0 ( 0.00 %)
+  short side < 128 px :      1 ( 0.00 %)
+  short side < 160 px :      2 ( 0.00 %)
+  short side < 180 px :      3 ( 0.00 %)
+  short side < 200 px :      7 ( 0.01 %)
+  short side < 224 px :     14 ( 0.01 %)
+  short side < 256 px :     44 ( 0.04 %)
+  short side < 300 px :   2787 ( 2.76 %)
+  short side < 400 px :  36450 (36.09 %)
+
+bytes: total 4.765 GiB  mean 49.5 KiB  median 48.4 KiB  min 8.5 KiB  max 210.6 KiB
+
+======================================================================
+3. STRATIFIED TRAIN/VAL SPLIT (seed 42, val fraction 10%)
+======================================================================
+official train pool   : 75750
+  -> new train        : 68175
+  -> new val          : 7575
+  sum == pool         : True
+official test (held)  : 25250
+TOTAL                 : 101000
+
+======================================================================
+4. LEAKAGE AND INTEGRITY CHECKS
+======================================================================
+  [PASS] train INTER val  == empty        (count=0)
+  [PASS] train INTER test == empty        (count=0)
+  [PASS] val   INTER test == empty        (count=0)
+  [PASS] all ids exist on disk            (count=0)
+  [PASS] all disk ids covered             (count=0)
+  [PASS] train+val+test == 101000         (count=101000)
+  train per-class histogram : {675: 101}
+  val   per-class histogram : {75: 101}
+  all 101 classes in train  : True
+  all 101 classes in val    : True
+  train/val ratio per class : [9.0]
+
+splits.csv rows       : 101000
+splits.csv sha256     : 3897ff22099fe5ec2af5dbaa47263574f2119727cb19029c4dd4b0517b288fe2

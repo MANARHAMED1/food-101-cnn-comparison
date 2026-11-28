@@ -1,0 +1,131 @@
+/* Food-101 dashboard polish. Deliberately small: typography, spacing and the
+   few custom elements that Streamlit does not style itself. */
+
+.stApp {
+  background: #F7F8FA;
+}
+
+.block-container {
+  padding-top: 2.4rem;
+  padding-bottom: 3.5rem;
+  max-width: 1400px;
+}
+
+h1, h2, h3, h4 {
+  color: #111827;
+  letter-spacing: -0.015em;
+}
+
+h1 {
+  font-weight: 650;
+  padding-bottom: 0.1rem;
+}
+
+p, li, label, .stMarkdown {
+  color: #1F2937;
+}
+
+/* page eyebrow + lede */
+.f101-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  font-weight: 650;
+  color: #2563EB;
+  margin-bottom: 0.35rem;
+}
+
+.f101-lede {
+  color: #6B7280;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  max-width: 78ch;
+  margin-top: -0.35rem;
+  margin-bottom: 1.1rem;
+}
+
+/* small labels and provenance chips */
+.f101-label {
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-size: 0.68rem;
+  font-weight: 650;
+  color: #6B7280;
+}
+
+.f101-chip {
+  display: inline-block;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border: 1px solid transparent;
+  margin-right: 0.35rem;
+}
+
+.f101-chip-measured { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
+.f101-chip-derived  { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
+.f101-chip-missing  { background: #F3F4F6; color: #4B5563; border-color: #D1D5DB; }
+.f101-chip-warn     { background: #FFFBEB; color: #B45309; border-color: #FDE68A; }
+.f101-chip-ok       { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
+.f101-chip-bad      { background: #FEF2F2; color: #B91C1C; border-color: #FECACA; }
+
+/* metric cards */
+div[data-testid="stMetric"] {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  box-shadow: 0 1px 1px rgba(17, 24, 39, 0.02);
+}
+
+div[data-testid="stMetricLabel"] p {
+  font-size: 0.78rem;
+  color: #6B7280;
+  font-weight: 550;
+}
+
+div[data-testid="stMetricValue"] {
+  font-size: 1.55rem;
+  font-weight: 640;
+  color: #111827;
+}
+
+/* sidebar */
+.f101-side-brand {
+  font-size: 1.12rem;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+  color: #111827;
+}
+
+.f101-side-note {
+  font-size: 0.74rem;
+  color: #6B7280;
+  line-height: 1.45;
+}
+
+/* tables and expanders sit on white cards */
+div[data-testid="stDataFrame"] {
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+div[data-testid="stExpander"] {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+}
+
+/* tabs */
+button[data-baseweb="tab"] {
+  font-weight: 560;
+}
+
+/* monospace only for hashes */
+code {
+  font-size: 0.82em;
+}

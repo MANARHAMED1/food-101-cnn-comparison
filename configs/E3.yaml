@@ -1,0 +1,11 @@
+# E3 -- MobileNetV2, ImageNet V1, frozen backbone (L0)
+experiment:
+  id: E3
+  name: e3_mobilenet_v2_frozen_l0
+  family: mobilenet_v2
+  init: imagenet_v1
+  mode: frozen
+  level: L0
+  notes: >-
+    Explicit MobileNet_V2_Weights.IMAGENET1K_V1. Backbone fully frozen (head only).
+    BatchNorm running statistics frozen (eval mode re-applied after model.train()).

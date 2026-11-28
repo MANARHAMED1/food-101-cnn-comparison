@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Food-101 Deep Learning — Hardware &amp; Feasibility Audit</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm 16mm 14mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.4pt; line-height: 1.45; color: #1b2330; margin: 0;
+  }
+  h1 { font-size: 21pt; margin: 0 0 6px; letter-spacing: -.4px; color: #0f2b46; }
+  h2 {
+    font-size: 13.5pt; margin: 18px 0 9px; padding: 6px 10px; color: #fff;
+    background: #14507e; border-radius: 4px; page-break-after: avoid;
+  }
+  h3 { font-size: 11pt; margin: 16px 0 6px; color: #14507e; page-break-after: avoid;
+       border-bottom: 1px solid #cfdbe6; padding-bottom: 3px; }
+  h4 { font-size: 9.8pt; margin: 12px 0 4px; color: #26456b; page-break-after: avoid; }
+  p { margin: 6px 0; }
+  ul, ol { margin: 6px 0 6px 18px; padding: 0; }
+  li { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 7px 0 10px; font-size: 8.2pt; page-break-inside: auto; }
+  th { background: #e8eef5; color: #0f2b46; text-align: left; padding: 5px 6px; border: 1px solid #b9c9d9; font-weight: 600; }
+  td { padding: 4px 6px; border: 1px solid #cfd9e3; vertical-align: top; }
+  tr { page-break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f7f9fc; }
+  code, .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.2pt; }
+  pre {
+    font-family: Consolas, "Cascadia Mono", monospace; font-size: 8pt;
+    background: #f4f6f9; border: 1px solid #d5dde6; border-left: 3px solid #14507e;
+    padding: 8px 10px; border-radius: 3px; white-space: pre-wrap; word-break: break-word;
+    margin: 8px 0 12px; page-break-inside: avoid;
+  }
+  .cover { padding-top: 42mm; text-align: left; }
+  .cover .sub { font-size: 11.5pt; color: #4a5c72; margin: 2px 0; }
+  .cover .rule { height: 4px; background: #14507e; width: 90px; margin: 16px 0 22px; border-radius: 2px; }
+  .meta { margin-top: 18px; font-size: 9pt; color: #33465e; }
+  .meta td { border: none; padding: 3px 8px 3px 0; background: none !important; }
+  .badge { display: inline-block; padding: 1px 6px; border-radius: 9px; font-size: 7.4pt;
+           font-weight: 700; letter-spacing: .3px; white-space: nowrap; }
+  .b-ok    { background: #d8f0e0; color: #0b5d2e; border: 1px solid #9ed4b1; }
+  .b-est   { background: #e5edf9; color: #1b4a86; border: 1px solid #a9c2e8; }
+  .b-warn  { background: #fdf0d2; color: #7a5000; border: 1px solid #e8c46a; }
+  .b-bad   { background: #fbdcdc; color: #8c1b1b; border: 1px solid #eaa3a3; }
+  .box { border: 1px solid #cfd9e3; border-left: 4px solid #14507e; background: #f7f9fc;
+         padding: 9px 12px; margin: 10px 0; border-radius: 3px; page-break-inside: avoid; }
+  .box.crit { border-left-color: #b3261e; background: #fdf3f2; }
+  .box.good { border-left-color: #1e7a44; background: #f2faf5; }
+  .box.note { border-left-color: #b58100; background: #fdf8ec; }
+  .kpi { width: 100%; border: none; margin: 12px 0 16px; }
+  .kpi td { border: 1px solid #cfd9e3; text-align: center; padding: 8px 6px; background: #fbfcfe !important; width: 25%; }
+  .kpi .v { font-size: 13pt; font-weight: 700; color: #14507e; display: block; }
+  .kpi .l { font-size: 7.6pt; color: #5a6b80; text-transform: uppercase; letter-spacing: .5px; }
+  .tag-good { color: #0b5d2e; font-weight: 700; }
+  .tag-bad  { color: #a32020; font-weight: 700; }
+  .tag-mid  { color: #7a5000; font-weight: 700; }
+  .tree { font-family: Consolas, "Cascadia Mono", monospace; font-size: 7.6pt; line-height: 1.35;
+          background: #f7f9fc; border: 1px solid #d5dde6; padding: 10px 12px; border-radius: 3px;
+          white-space: pre; overflow: hidden; page-break-inside: avoid; }
+  .small { font-size: 8pt; color: #5a6b80; }
+  .pagebreak { page-break-before: always; }
+  .avoid { page-break-inside: avoid; }
+  .legend { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; }
+  .footer-note { margin-top: 24px; border-top: 1px solid #cfd9e3; padding-top: 8px; font-size: 7.8pt; color: #6b7c91; }
+</style>
+</head>
+<body>
+
+<!-- ============================ COVER ============================ -->
+<div class="cover">
+  <div class="small" style="letter-spacing:1.4px; text-transform:uppercase; color:#14507e; font-weight:700;">
+    Technical Audit &amp; Feasibility Study
+  </div>
+  <h1 style="font-size:26pt; margin-top:6px;">Food-101 Deep Learning Project</h1>
+  <div class="sub" style="font-size:13pt; color:#14507e;">Hardware, Software &amp; GPU Feasibility Audit</div>
+  <div class="rule"></div>
+  <div class="sub">Can this laptop realistically train and compare four deep learning architectures on Food-101 (101 classes, 101,000 images)?</div>
+
+  <table class="meta">
+    <tr><td><strong>Audit date</strong></td><td>16 November 2026</td></tr>
+    <tr><td><strong>Machine</strong></td><td>ASUS ROG Strix G531GT — Intel i7-9750H / 16 GB / GTX 1650 4 GB / 512 GB NVMe</td></tr>
+    <tr><td><strong>Project location</strong></td><td>D:\projet_dl</td></tr>
+    <tr><td><strong>Mode</strong></td><td>Read-only inspection. No installs, no modifications, no downloads, no training, no deletions.</td></tr>
+    <tr><td><strong>Prepared for</strong></td><td>Two-student Deep Learning project team</td></tr>
+    <tr><td><strong>Report version</strong></td><td>1.0 — Audit &amp; recommendations (pre-implementation)</td></tr>
+  </table>
+
+  <div class="box note" style="margin-top:26px;">
+    <strong>Read-this-first summary.</strong> The hardware is capable of six of the seven planned
+    experiments. Three things currently block the project: the GPU is <em>not usable by either framework as installed</em>,
+    TensorFlow cannot use an NVIDIA GPU on native Windows at all (version 2.11 and later), and drive C: has only
+    <strong>1.7 GB free</strong>. All three are fixable, but each requires your explicit approval. Details in Sections A–M;
+    the three decisions I need from you are in Section N.
+  </div>
+
+  <div class="legend">
+    <span class="badge b-ok">VERIFIED</span> read directly from your machine
+    <span class="badge b-est">ESTIMATE</span> typical industry figures, not measured here
+    <span class="badge b-warn">ASSUMPTION</span> needs your confirmation
+    <span class="badge b-bad">BLOCKER</span> stops work until fixed
+  </div>
+</div>
+
+<!-- ============================ SUMMARY ============================ -->
+<h2 class="pagebreak">Executive Summary — The Numbers That Matter</h2>
+
+<table class="kpi">
+  <tr>
+    <td><span class="v">6 / 12</span><span class="l">CPU cores / threads</span></td>
+    <td><span class="v">15.85 GB</span><span class="l">Usable system RAM</span></td>
+    <td><span class="v">4 GB</span><span class="l">GPU VRAM (hard limit)</span></td>
+    <td><span class="v">73.9 GB</span><span class="l">Free on D:</span></td>
+  </tr>
+  <tr>
+    <td><span class="v">1.7 GB</span><span class="l">Free on C: (critical)</span></td>
+    <td><span class="v">512.78</span><span class="l">NVIDIA driver (2022)</span></td>
+    <td><span class="v">CUDA 11.6</span><span class="l">Max supported by driver</span></td>
+    <td><span class="v">0 GPUs</span><span class="l">Visible to TF &amp; PyTorch</span></td>
+  </tr>
+</table>
+
+<h3>Top findings</h3>
+<ol>
+  <li><strong>The GPU exists and works — but neither framework can use it right now.</strong>
+      PyTorch is a CPU-only build (<code>2.12.1+cpu</code>, <code>cuda.is_available() == False</code>).
+      TensorFlow 2.21 reports <code>is_built_with_cuda() == False</code> and zero GPUs, and Google removed
+      native-Windows GPU support from TF 2.11 onward.</li>
+  <li><strong>Drive C: is effectively full (1.7 GB / 0.7 % free).</strong> Installs, temp files and Windows
+      updates will fail. Everything for this project must live on D:. Freeing C: is the first task.</li>
+  <li><strong>The 4 GB VRAM limit is real but not fatal.</strong> Six of seven experiments fit comfortably at
+      224 px with mixed precision. Only ResNet50 <em>fine-tuning</em> is marginal — one Kaggle run solves it.</li>
+  <li><strong>Recommended framework: PyTorch.</strong> Not a matter of taste: TensorFlow on this laptop would
+      force you into WSL2 or the cloud, whereas PyTorch has a clean native-Windows GPU path.</li>
+  <li><strong>Recommended strategy: hybrid.</strong> Six experiments locally, ResNet50 fine-tuning on Kaggle
+      (30 GPU-hours/week, Food-101 already hosted, 16 GB T4/P100).</li>
+  <li><strong>Total realistic footprint: ~15–18 GB</strong> on D:, which has 73.9 GB free. Storage is <em>not</em>
+      your real constraint — C: is.</li>
+</ol>
+
+<div class="box crit">
+  <strong>Nothing was changed.</strong> This audit used only read-only commands
+  (<code>nvidia-smi</code>, <code>Get-CimInstance</code>, <code>Get-Volume</code>, <code>pip list</code>,
+  directory size scans, import checks). No package was installed, no driver touched, no file created or deleted
+  except this report itself.
+</div>
+
+<!-- ============================ A ============================ -->
+<h2 class="pagebreak">A. Your Actual Computer Specifications</h2>
+
+<p class="small">Everything in this section was read directly from your machine during the audit
+(<span class="badge b-ok">VERIFIED</span>). The only estimates are explicitly labelled.</p>
+
+<h3>A.1 Hardware</h3>
+<table>
+  <thead>
+    <tr><th style="width:24%">Component</th><th style="width:46%">Verified value</th><th style="width:30%">Command used</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Machine type</td><td>Laptop — ASUS ROG Strix <strong>G531GT</strong></td><td><code>Get-CimInstance Win32_ComputerSystem</code></td></tr>
+    <tr><td>CPU</td><td><strong>Intel Core i7-9750H</strong> @ 2.60 GHz (Coffee Lake-H)</td><td><code>Get-CimInstance Win32_Processor</code></td></tr>
+    <tr><td>Cores / threads</td><td><strong>6 cores / 12 logical processors</strong></td><td>same</td></tr>
+    <tr><td>L3 cache</td><td>12 MB</td><td>same</td></tr>
+    <tr><td>RAM installed</td><td><strong>16 GB</strong> — 2 × 8 GB SK Hynix, DDR4-<strong>2667</strong> MHz, dual-channel</td><td><code>Get-CimInstance Win32_PhysicalMemory</code></td></tr>
+    <tr><td>RAM usable</td><td><strong>15.85 GB</strong></td><td><code>Win32_OperatingSystem</code></td></tr>
+    <tr><td>RAM free at audit</td><td>6.7 GB (≈42 %) — with Chrome and background apps running</td><td>same</td></tr>
+    <tr><td>GPU</td><td><strong>NVIDIA GeForce GTX 1650 (mobile), 4096 MiB</strong></td><td><code>nvidia-smi</code></td></tr>
+    <tr><td>Compute capability</td><td><strong>7.5</strong> (Turing <strong>TU117</strong> — <em>no Tensor Cores</em>)</td><td><code>nvidia-smi --query-gpu=compute_cap</code></td></tr>
+    <tr><td>Free VRAM at audit</td><td>3,962 MiB of 4,096 MiB</td><td><code>nvidia-smi -q -d MEMORY</code></td></tr>
+    <tr><td>GPU idle temperature</td><td>43 °C</td><td><code>nvidia-smi</code></td></tr>
+    <tr><td>Integrated GPU</td><td>Intel UHD Graphics 630 (Optimus laptop: iGPU drives the display)</td><td><code>Win32_VideoController</code></td></tr>
+    <tr><td>NVIDIA driver</td><td><strong>512.78</strong>, dated <strong>05/05/2022</strong> <span class="badge b-warn">4+ YEARS OLD</span></td><td><code>nvidia-smi</code></td></tr>
+    <tr><td>Max CUDA runtime</td><td><strong>11.6</strong> — the ceiling imposed by driver 512.78</td><td><code>nvidia-smi</code></td></tr>
+    <tr><td>Storage hardware</td><td><strong>ONE</strong> NVMe SSD — LITEON CX2-8B512-Q11, 512 GB, healthy</td><td><code>Get-PhysicalDisk</code></td></tr>
+    <tr><td>Partitions</td><td><code>C:</code> 243.3 GB → <strong>1.7 GB free (0.7 %)</strong> <span class="badge b-bad">BLOCKER</span><br>
+        <code>D:</code> 232.8 GB → <strong>73.9 GB free (31.7 %)</strong></td><td><code>Get-Volume</code></td></tr>
+    <tr><td>Page file</td><td>On <code>D:</code> — 6.9 GB allocated, 3.4 GB peak used</td><td><code>Win32_PageFileUsage</code></td></tr>
+    <tr><td>Hibernation file</td><td><code>C:\hiberfil.sys</code> = <strong>6.34 GB</strong></td><td>file scan</td></tr>
+    <tr><td>pip cache (C:)</td><td><strong>1.45 GB</strong></td><td><code>pip cache info</code></td></tr>
+    <tr><td>Python site-packages</td><td>3.24 GB</td><td>directory scan</td></tr>
+  </tbody>
+</table>
+
+<h3>A.2 Software</h3>
+<table>
+  <thead><tr><th style="width:26%">Item</th><th style="width:74%">Verified value</th></tr></thead>
+  <tbody>
+    <tr><td>Windows</td><td><strong>Windows 11 Famille (Home) Unilingue</strong>, version <strong>23H2</strong>, build <strong>22631</strong>, 64-bit</td></tr>
+    <tr><td>Python (system)</td><td><strong>3.12.0</strong> at <code>C:\Users\user\AppData\Local\Programs\Python\Python312\python.exe</code></td></tr>
+    <tr><td><code>python</code> on PATH</td><td><span class="badge b-warn">TRAP</span> points to the Windows Store stub — typing <code>python</code> fails with
+        "Python introuvable… installez depuis le Microsoft Store". <strong>Use <code>py -3.12</code>.</strong></td></tr>
+    <tr><td>Anaconda</td><td><code>C:\Users\user\AppData\Local\anaconda3</code> (base 3.13.9), envs: <code>env1</code>, <code>ml_project</code>, <code>nonDeMonEnvironnement</code> — <strong>14.6 GB on C:</strong></td></tr>
+    <tr><td>TensorFlow</td><td><strong>2.21.0</strong> — <code>is_built_with_cuda() = False</code>, <code>list_physical_devices('GPU') = []</code></td></tr>
+    <tr><td>Keras</td><td>3.14.0</td></tr>
+    <tr><td>PyTorch</td><td><strong>2.12.1+cpu</strong> → <code>torch.cuda.is_available() = False</code>, <code>device_count = 0</code></td></tr>
+    <tr><td>torchvision</td><td>0.27.1</td></tr>
+    <tr><td>Other libraries</td><td>numpy 2.4.2 · pandas 3.0.3 · matplotlib 3.10.8 · opencv-python 5.0.0.93 · pillow 12.1.1 ·
+        streamlit 1.59.2 · jupyterlab 4.5.6 · ipykernel 7.2.0 · reportlab 5.0.1</td></tr>
+    <tr><td>CUDA Toolkit</td><td><strong>Not installed</strong> — no <code>C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA</code></td></tr>
+    <tr><td>cuDNN</td><td><strong>Not installed</strong> — no <code>nvidia-cudnn-*</code> package, no CUDA directory</td></tr>
+    <tr><td>CUDA / cuDNN env vars</td><td>None set (<code>CUDA*</code>, <code>CUDNN*</code>, <code>TF_*</code>)</td></tr>
+    <tr><td>WSL</td><td>WSL2 enabled, but <strong>only the <code>docker-desktop</code> distro</strong> (stopped). No Ubuntu.</td></tr>
+    <tr><td>Git</td><td>2.53.0 — available for version control</td></tr>
+    <tr><td>pip health</td><td><code>pip check</code> → "No broken requirements found"</td></tr>
+  </tbody>
+</table>
+
+<h3>A.3 The decisive GPU fact</h3>
+<p>During the audit, TensorFlow printed this warning itself:</p>
+<pre>WARNING:tensorflow:TensorFlow GPU support is not available on native Windows
+for TensorFlow &gt;= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used.
+Please use WSL2 or the TensorFlow-DirectML plugin.</pre>
+
+<table>
+  <thead><tr><th style="width:20%">Framework</th><th style="width:18%">GPU usable now?</th><th style="width:62%">Why / what it would take</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>TensorFlow 2.21</strong></td>
+      <td class="tag-bad">NO — impossible natively</td>
+      <td>Google stopped shipping native-Windows GPU builds after TF 2.10. No CUDA/cuDNN installation can change this.
+          Only routes: WSL2 (needs a newer driver and a Linux CUDA stack) or TensorFlow-DirectML (limited, poor performance).</td>
+    </tr>
+    <tr>
+      <td><strong>PyTorch 2.12</strong></td>
+      <td class="tag-mid">NO — but fixable</td>
+      <td>The installed wheel is <code>+cpu</code>. A CUDA wheel fixes it. Constraint: modern CUDA 12.x wheels
+          require driver ≥ 525; your driver is 512.78 (CUDA 11.6). Either update the driver (recommended) or pin an older
+          CUDA 11.8 wheel.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ============================ B ============================ -->
+<h2>B. Hardware Limitations — What This PC Can and Cannot Do</h2>
+
+<h3>B.1 Vocabulary (the six memory concepts, disambiguated)</h3>
+<table>
+  <thead><tr><th style="width:16%">Term</th><th style="width:52%">What it means</th><th style="width:32%">Your value</th></tr></thead>
+  <tbody>
+    <tr><td><strong>System RAM</strong></td><td>Main memory. Holds the OS, Python, decoded image batches waiting for the GPU,
+        and the DataLoader worker processes.</td><td>16 GB (15.85 usable; 6.7 free at audit)</td></tr>
+    <tr><td><strong>GPU VRAM</strong></td><td>Memory physically on the graphics card. Holds model weights <em>plus</em> the intermediate
+        activations retained for backpropagation. This is the hard limit behind "Out of Memory" crashes.</td>
+        <td><strong>4 GB</strong> (≈3.7 GB usable; the display reserves 134 MiB+)</td></tr>
+    <tr><td><strong>Model parameters</strong></td><td>The learned weights. ResNet50 = 25.6 M params ≈ 98 MB in float32.</td>
+        <td>1–25 M params depending on model</td></tr>
+    <tr><td><strong>Activations</strong></td><td>Intermediate tensors from the forward pass. For large models at high resolution they are
+        <strong>10–50× larger than the weights</strong>. These, not the weights, fill your VRAM.</td>
+        <td>The real constraint on this laptop</td></tr>
+    <tr><td><strong>Dataset memory</strong></td><td>Food-101 on disk ≈ 5.5 GB. With a proper streaming pipeline it is <em>never</em> fully
+        resident in RAM — only the current batch.</td><td>≈5.5 GB on disk; ~10 MB per batch in RAM</td></tr>
+    <tr><td><strong>Storage</strong></td><td>Disk capacity: dataset, caches, checkpoints, environments, results.</td>
+        <td>D: 73.9 GB free · C: 1.7 GB free <span class="badge b-bad">BLOCKER</span></td></tr>
+  </tbody>
+</table>
+<p class="small"><strong>Mental model:</strong> disk (storage) → RAM (one batch of ~16 decoded images) → VRAM
+(weights + activations, the bottleneck). Optimising storage does not help VRAM; reducing batch size or resolution does.</p>
+
+<h3>B.2 What the machine handles WELL</h3>
+<ul>
+  <li><strong>Data preparation</strong> — the i7-9750H (6C/12T) plus an NVMe SSD decodes and resizes 101k JPEGs efficiently.</li>
+  <li><strong>Custom CNN</strong> at 128–160 px — small model, fast iterations.</li>
+  <li><strong>MobileNetV2</strong> anything (3.5 M params, ~0.6 GFLOPs/image) — the most comfortable transfer-learning model here.</li>
+  <li><strong>EfficientNetB0</strong> at 224 px with mixed precision — realistic.</li>
+  <li><strong>Feature extraction</strong> for all four architectures — frozen backbone means fewer activations retained.</li>
+  <li><strong>The whole Streamlit dashboard</strong> — single-image inference is milliseconds.</li>
+  <li><strong>Evaluation</strong> of 25,250 test images, confusion matrices, per-class reports, plots.</li>
+</ul>
+
+<h3>B.3 What it struggles with</h3>
+<ul>
+  <li><strong>ResNet50 full fine-tuning at 224 px on 4 GB.</strong> Weights are 98 MB, but a batch of 8 at 224 px consumes
+      roughly 2.5–3.5 GB of activations without mixed precision. Batch 16 barely fits even with AMP; batch 32 is impossible.</li>
+  <li><strong>No Tensor Cores.</strong> The GTX 1650 (TU117) is Turing <em>without</em> Tensor Cores. FP16 still cuts VRAM by
+      ~30–40 % and helps slightly, but you will not see the 2–3× speedup RTX/T4 users enjoy.</li>
+  <li><strong>Laptop thermals.</strong> Long runs (2–4 h) throttle. Keep the machine on a hard surface and monitor
+      temperature; checkpoint every epoch so throttling never costs you a run.</li>
+  <li><strong>WDDM display sharing.</strong> The GPU also drives the screen, permanently reserving 134 MiB+ of VRAM.</li>
+  <li><strong>Drive C: at 0.7 % free.</strong> Windows updates, <code>%TEMP%</code> during pip installs, and shader caches will
+      fail with "No space left on device". This is the most urgent item in the entire audit.</li>
+</ul>
+
+<h3>B.4 What it absolutely CANNOT do</h3>
+<ul>
+  <li>Train ResNet50 from scratch on Food-101 — that requires hundreds of GPU-hours and far more VRAM.</li>
+  <li>Train <em>any</em> of these models on the CPU in reasonable time. CPU-only ResNet50 at 224 px on an i7-9750H runs at
+      roughly 1.5–3 s/image → 68,175 images ≈ <strong>28–57 hours per epoch</strong>. Twenty epochs would take 3–6 weeks.</li>
+  <li>Use TensorFlow on the GPU natively on Windows (verified above).</li>
+  <li>Hold two large models in VRAM simultaneously — relevant to the dashboard design in Section J.</li>
+</ul>
+
+<!-- ============================ C ============================ -->
+<h2 class="pagebreak">C. Model Feasibility</h2>
+
+<p class="small">All VRAM and timing figures below are <span class="badge b-est">ESTIMATE</span> for the GTX 1650 mobile
+(~2.6 TFLOPS FP32, 4 GB, no Tensor Cores) with the stated batch size and mixed precision. Section C.3 shows how to
+replace every estimate with a measured number in about 30 seconds.</p>
+
+<h3>C.1 Experiment-by-experiment verdict</h3>
+<table>
+  <thead>
+    <tr>
+      <th style="width:4%">#</th><th style="width:17%">Model / experiment</th><th style="width:8%">Params</th>
+      <th style="width:13%">VRAM @224 (est., AMP)</th><th style="width:12%">Feasible locally?</th>
+      <th style="width:8%">Res</th><th style="width:8%">Batch</th>
+      <th style="width:19%">Strategy</th><th style="width:11%">Where</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td><strong>Custom CNN</strong> (scratch)</td><td>1–5 M</td><td>0.5–1.0 GB @128</td>
+        <td class="tag-good">Yes, easily</td><td>128</td><td>64</td>
+        <td>4 conv blocks + BN + GAP + dropout, Adam, early stopping, 20–30 epochs</td><td>Local</td></tr>
+    <tr><td>2</td><td><strong>MobileNetV2</strong> FE</td><td>3.5 M</td><td>0.8–1.3 GB</td>
+        <td class="tag-good">Yes, easily</td><td>224</td><td>32</td>
+        <td>Freeze backbone, train head 8–12 epochs</td><td>Local</td></tr>
+    <tr><td>3</td><td><strong>MobileNetV2</strong> FT</td><td>3.5 M</td><td>1.2–1.8 GB</td>
+        <td class="tag-good">Yes</td><td>224</td><td>32</td>
+        <td>Unfreeze last 30–40 layers, LR 1e-4 → 1e-5, 10–15 epochs</td><td>Local</td></tr>
+    <tr><td>4</td><td><strong>EfficientNetB0</strong> FE</td><td>5.3 M</td><td>1.0–1.6 GB</td>
+        <td class="tag-good">Yes</td><td>224</td><td>16</td>
+        <td>Freeze, train head 8–12 epochs</td><td>Local</td></tr>
+    <tr><td>5</td><td><strong>EfficientNetB0</strong> FT</td><td>5.3 M</td><td>1.8–2.6 GB</td>
+        <td class="tag-good">Yes, with care</td><td>224</td><td>16 (8 if OOM)</td>
+        <td>Unfreeze last blocks, very small LR, 12–18 epochs</td><td>Local (or cloud if slow)</td></tr>
+    <tr><td>6</td><td><strong>ResNet50</strong> FE</td><td>25.6 M</td><td>1.6–2.4 GB</td>
+        <td class="tag-good">Yes</td><td>224</td><td>8–16</td>
+        <td>Freeze, train head 8–10 epochs</td><td>Local</td></tr>
+    <tr><td>7</td><td><strong>ResNet50</strong> FT</td><td>25.6 M</td><td><strong>3.2–4.0 GB</strong></td>
+        <td class="tag-mid">Marginal — AMP + batch 8 only</td><td>224</td><td>8 (+ accum ×4)</td>
+        <td>Unfreeze stage-4/5 only, LR 1e-5, 10–15 epochs</td><td class="tag-mid"><strong>Kaggle recommended</strong></td></tr>
+  </tbody>
+</table>
+
+<h3>C.2 Resolution comparison (pretrained models)</h3>
+<table>
+  <thead><tr><th style="width:14%">Resolution</th><th style="width:18%">Compute vs 224</th><th style="width:30%">Accuracy impact (Food-101, est.)</th>
+  <th style="width:14%">VRAM vs 224</th><th style="width:24%">Verdict</th></tr></thead>
+  <tbody>
+    <tr><td><strong>128 × 128</strong></td><td>≈0.33×</td><td>−6 to −12 pts vs 224</td><td>≈0.33×</td>
+        <td class="tag-bad">No for pretrained. Yes for Custom CNN.</td></tr>
+    <tr><td><strong>160 × 160</strong></td><td>≈0.51×</td><td>−2 to −5 pts</td><td>≈0.51×</td>
+        <td class="tag-mid">Compromise only if time-starved. Keep 224 as the official baseline.</td></tr>
+    <tr><td><strong>224 × 224</strong></td><td>1×</td><td>Reference</td><td>1×</td>
+        <td class="tag-good">Use for all pretrained models — ImageNet weights expect 224.</td></tr>
+  </tbody>
+</table>
+<div class="box note">
+  <strong>Scientific warning.</strong> ImageNet weights were trained at 224 px. Training at 128 px with those weights
+  discards a large part of their advantage and produces an unfair comparison. Fix <strong>one resolution per model family</strong>
+  (224 for all transfer-learning runs, 128 for the Custom CNN) and state that choice explicitly in your report.
+</div>
+
+<h3>C.3 Batch sizes on a 4 GB card</h3>
+<table>
+  <thead><tr><th style="width:10%">Batch</th><th style="width:90%">Verdict</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2</strong></td><td class="tag-bad">Too small. Noisy BatchNorm statistics, unstable training, GPU under-utilised — a step costs nearly as much as batch 8.</td></tr>
+    <tr><td><strong>4</strong></td><td class="tag-mid">Only for ResNet50 at 224 <em>without</em> AMP, or for 256+ px experiments. Otherwise wasteful.</td></tr>
+    <tr><td><strong>8</strong></td><td class="tag-good">The correct choice for ResNet50 at 224 with AMP.</td></tr>
+    <tr><td><strong>16</strong></td><td class="tag-good">Sweet spot for EfficientNetB0 and MobileNetV2 at 224.</td></tr>
+    <tr><td><strong>32–64</strong></td><td class="tag-good">MobileNetV2 (32) and Custom CNN (64). ResNet50 at 224 would OOM.</td></tr>
+  </tbody>
+</table>
+
+<h4>Mixed precision, gradient accumulation, memory growth</h4>
+<ul>
+  <li><strong>Mixed precision (AMP)</strong> — supported and recommended. PyTorch: <code>torch.amp.autocast('cuda', dtype=torch.float16)</code>
+      with <code>GradScaler</code>. Saves ~30–40 % VRAM; modest speed gain because there are no Tensor Cores.</li>
+  <li><strong>Gradient accumulation</strong> — yes, useful: <code>batch 8 × 4 accumulation steps = effective batch 32</code> for ResNet50.
+      Caveat: BatchNorm normalises per micro-batch, so results differ slightly from a true batch of 32. Report it as a method.</li>
+  <li><strong>GPU memory growth</strong> — a TensorFlow-only concept (<code>tf.config.experimental.set_memory_growth</code>), irrelevant under PyTorch.
+      The PyTorch equivalent is the caching allocator (automatic); optionally set
+      <code>PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True</code> to reduce fragmentation.</li>
+</ul>
+
+<h3>C.4 Measure instead of guessing (safe, no training)</h3>
+<p>Once GPU-enabled PyTorch is installed, run this ~30-second probe. It uses random tensors only: no dataset, no files written, no training.</p>
+<pre>py -3.12 -c @"
+import torch, time
+dev = 'cuda'
+m = torch.hub.load('pytorch/vision', 'resnet50', weights=None).to(dev)
+opt = torch.optim.SGD(m.parameters(), lr=0.01)
+x = torch.randn(8, 3, 224, 224, device=dev)
+y = torch.randint(0, 101, (8,), device=dev)
+lossf = torch.nn.CrossEntropyLoss()
+torch.cuda.reset_peak_memory_stats()
+for step in range(5):
+    opt.zero_grad(set_to_none=True)
+    with torch.amp.autocast('cuda', dtype=torch.float16):
+        loss = lossf(m(x), y)
+    loss.backward(); opt.step()
+    if step == 0: t = time.time()
+print('peak VRAM MB:', round(torch.cuda.max_memory_allocated() / 2**20))
+print('sec/step (bs8):', round((time.time() - t) / 4, 3))
+"@</pre>
+<p>Then: <code>epoch_time ≈ sec_per_step × (68175 / batch_size)</code>. Repeat for each model/batch/resolution.
+Monitoring during real runs:</p>
+<pre>nvidia-smi --query-gpu=timestamp,memory.used,memory.total,utilization.gpu,temperature.gpu --format=csv -l 10</pre>
+
+<h3>C.5 Realistic time budget</h3>
+<p class="small"><span class="badge b-est">ESTIMATE</span> — assume 224 px, AMP on, 30–40 % GPU utilisation
+(laptop thermals + JPEG decoding on CPU). Replace with measured values via C.4.</p>
+<table>
+  <thead><tr><th style="width:44%">Experiment</th><th style="width:18%">min/epoch (est.)</th><th style="width:12%">Epochs</th><th style="width:26%">Total (est.)</th></tr></thead>
+  <tbody>
+    <tr><td>Custom CNN @128, bs64</td><td>2–3</td><td>25</td><td>≈1 h</td></tr>
+    <tr><td>MobileNetV2 FE @224, bs32</td><td>3–5</td><td>10</td><td>≈0.8 h</td></tr>
+    <tr><td>MobileNetV2 FT @224, bs32</td><td>4–6</td><td>12</td><td>≈1 h</td></tr>
+    <tr><td>EfficientNetB0 FE @224, bs16</td><td>6–9</td><td>10</td><td>≈1.2 h</td></tr>
+    <tr><td>EfficientNetB0 FT @224, bs16</td><td>7–10</td><td>15</td><td>≈2 h</td></tr>
+    <tr><td>ResNet50 FE @224, bs16</td><td>9–13</td><td>10</td><td>≈1.8 h</td></tr>
+    <tr><td>ResNet50 FT @224, bs8</td><td>14–20</td><td>12</td><td>≈3.5 h</td></tr>
+    <tr><td><strong>Total — 7 experiments</strong></td><td></td><td></td><td><strong>≈11–13 GPU-hours</strong></td></tr>
+  </tbody>
+</table>
+<p>Locally this is realistic over 4–7 working days. On <strong>CPU</strong> the same work is 20–60× slower
+(≈250–700 hours): <strong>impossible</strong>. On Kaggle's T4 (16 GB, Tensor Cores) the full set is roughly 1.5–3 hours.</p>
+
+<!-- ============================ D ============================ -->
+<h2 class="pagebreak">D. Storage Report</h2>
+
+<h3>D.1 Actual free space</h3>
+<table>
+  <thead><tr><th style="width:22%">Drive</th><th style="width:18%">Size</th><th style="width:18%">Free</th><th style="width:14%">Free %</th><th style="width:28%">Status</th></tr></thead>
+  <tbody>
+    <tr><td><code>C:</code></td><td>243.3 GB</td><td><strong>1.7 GB</strong></td><td>0.7 %</td><td class="tag-bad">CRITICAL — must be fixed first</td></tr>
+    <tr><td><code>D:</code></td><td>232.8 GB</td><td><strong>73.9 GB</strong></td><td>31.7 %</td><td class="tag-good">Sufficient</td></tr>
+    <tr><td>Physical disk</td><td>476.9 GB NVMe</td><td>—</td><td>—</td><td>Single disk — no redundancy, keep a backup of results</td></tr>
+  </tbody>
+</table>
+
+<h3>D.2 Project footprint</h3>
+<p class="small"><span class="badge b-est">ESTIMATE</span> — typical sizes for Food-101 at these settings.</p>
+<table>
+  <thead><tr><th style="width:44%">Item</th><th style="width:16%">Est. size</th><th style="width:40%">Notes</th></tr></thead>
+  <tbody>
+    <tr><td><code>food-101.tar.gz</code> (download)</td><td>4.7–5.1 GB</td><td>Keep or remove only with your explicit decision</td></tr>
+    <tr><td>Extracted dataset (101,000 JPEGs)</td><td>5.2–5.6 GB</td><td>The ground truth that must be preserved</td></tr>
+    <tr><td>Resized cache @224 (JPEG q=90)</td><td>2.5–4 GB</td><td>Optional; saves CPU time if I/O-bound</td></tr>
+    <tr><td>Resized cache @128 (Custom CNN)</td><td>0.8–1.5 GB</td><td>Optional</td></tr>
+    <tr><td>Project virtual environment</td><td>4–6 GB</td><td>CUDA PyTorch wheel alone is ~2.5–3.5 GB installed</td></tr>
+    <tr><td>7 × (best.pt + last.pt)</td><td>≈0.3 GB</td><td>MobileNetV2 14 MB · EfficientNetB0 21 MB · ResNet50 98 MB · CNN ~5 MB</td></tr>
+    <tr><td>Per-epoch checkpoints for every run</td><td>2–4 GB</td><td class="tag-bad">Avoid — keep best (+ last) only</td></tr>
+    <tr><td>Histories, metrics CSV, curves</td><td>&lt; 100 MB</td><td>Trivial</td></tr>
+    <tr><td>Confusion matrices + classification reports</td><td>&lt; 50 MB</td><td>7 × 101×101 PNG plus CSV</td></tr>
+    <tr><td>Saved test logits (optional)</td><td>0.3–1 GB</td><td>Derive metrics then discard</td></tr>
+    <tr><td><strong>Total realistic footprint</strong></td><td><strong>≈15–18 GB</strong></td><td>Comfortably inside D:'s 73.9 GB</td></tr>
+  </tbody>
+</table>
+
+<h3>D.3 Storage strategy</h3>
+<ol>
+  <li><strong>Everything on D:.</strong> Dataset in <code>D:\datasets\food-101\</code> (outside the git repository);
+      project in <code>D:\projet_dl</code>; virtual environment in <code>D:\projet_dl\.venv</code>.</li>
+  <li><strong>Free space on C: before installing anything.</strong> Candidates, each requiring your explicit approval:
+      <ul>
+        <li><code>powercfg -h off</code> → frees <strong>6.3 GB</strong> (disables hibernation; reversible via <code>powercfg -h on</code>).</li>
+        <li><code>py -3.12 -m pip cache purge</code> → frees <strong>1.45 GB</strong>.</li>
+        <li>Windows Disk Cleanup (<code>cleanmgr</code>) → typically 2–10 GB (temp files, update leftovers).</li>
+        <li>Decide what to do about the <strong>14.6 GB Anaconda install</strong> on C: with three environments.
+            I will not touch it without your instruction.</li>
+      </ul>
+      Target: <strong>≥ 10 GB free on C:</strong> before the first install.</li>
+  <li><strong>Never pre-convert images to arrays.</strong> Saving 101k images as <code>.npy</code> or <code>.pkl</code> would cost
+      10–15 GB and destroy your RAM budget.</li>
+  <li><strong>Resize-and-cache only if measured to be necessary.</strong> Cache to <code>D:\datasets\food-101-224\</code>;
+      keep originals untouched.</li>
+  <li><strong>Stream, do not load.</strong> <code>DataLoader(num_workers=4–6, pin_memory=True, persistent_workers=True, prefetch_factor=2)</code>.</li>
+  <li><strong>Checkpoint discipline.</strong> <code>save_best_only=True</code> on validation accuracy; retain <code>best</code> and optionally <code>last</code>.</li>
+  <li><strong>Test set stays untouched</strong> until final evaluation; persist its predictions/metrics as small files.</li>
+</ol>
+<div class="box crit">
+  <strong>Deletion policy.</strong> I will not delete the original dataset, the archive, or any user data without asking you first,
+  every time. This audit changed nothing.
+</div>
+<p><strong>Recommended free space before starting:</strong> ≥ 25 GB on D: (you have 73.9 — <span class="tag-good">OK</span>)
+and ≥ 10 GB on C: (you have 1.7 — <span class="tag-bad">NOT OK</span>).</p>
+
+<!-- ============================ E/F ============================ -->
+<h2>E. Is Your Current Environment Suitable?</h2>
+<table>
+  <thead><tr><th style="width:34%">Question</th><th style="width:66%">Answer</th></tr></thead>
+  <tbody>
+    <tr><td>Is the current environment suitable?</td><td><strong>Not yet.</strong> Two blockers: (1) no framework can reach the GPU as installed;
+        (2) C: is effectively full.</td></tr>
+    <tr><td>Is the hardware suitable?</td><td><strong>Yes, with a cloud-assisted strategy.</strong> 4 GB VRAM + 16 GB RAM cover six of seven
+        experiments; the seventh (ResNet50 fine-tuning) is marginal locally and trivial in the cloud.</td></tr>
+    <tr><td>Biggest risk</td><td>Not the GPU — the <strong>1.7 GB free on C:</strong> and the <strong>CPU-only PyTorch build</strong>.</td></tr>
+    <tr><td>Secondary risk</td><td>Environmental confusion: two Python installs (system 3.12.0 + Anaconda 3.13.9 with three environments).
+        One dedicated project venv on D: removes it.</td></tr>
+  </tbody>
+</table>
+
+<h2>F. Model Selection — Honest Evaluation</h2>
+<table>
+  <thead><tr><th style="width:16%">Model</th><th style="width:30%">Academic value</th><th style="width:28%">Hardware difficulty here</th><th style="width:26%">Verdict</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>Custom CNN</strong></td>
+      <td>Essential baseline. Demonstrates why pretrained features matter. Fully yours, easy to defend in a viva.</td>
+      <td><span class="tag-good">Trivial</span> at 128 px</td>
+      <td><strong>Keep</strong> — but design it properly (BN + global average pooling + dropout, 1–3 M params), not a toy two-layer net.
+          Expect ~15–30 % top-1; Food-101 from scratch is genuinely hard.</td>
+    </tr>
+    <tr>
+      <td><strong>MobileNetV2</strong></td>
+      <td>Depthwise separable convolutions — the "efficiency" story. Smallest and fastest of the four.</td>
+      <td><span class="tag-good">Easy</span> at 224, batch 32</td>
+      <td><strong>Keep, both FE and FT</strong></td>
+    </tr>
+    <tr>
+      <td><strong>ResNet50</strong></td>
+      <td>Residual connections — arguably the most cited CNN idea in any syllabus. Strongest expected accuracy.</td>
+      <td><span class="tag-mid">FE easy; FT marginal</span> (98 MB weights, large activations)</td>
+      <td><strong>Keep</strong> — FE locally, FT on Kaggle</td>
+    </tr>
+    <tr>
+      <td><strong>EfficientNetB0</strong></td>
+      <td>Compound scaling; best accuracy per FLOP. Modern, impressive, easy to justify.</td>
+      <td><span class="tag-good">FE easy; FT workable</span> at batch 8–16</td>
+      <td><strong>Keep, both FE and FT</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Recommended experiment matrix</h3>
+<table>
+  <thead><tr><th style="width:40%">Experiment</th><th style="width:16%">Where</th><th style="width:44%">Rationale</th></tr></thead>
+  <tbody>
+    <tr><td>1. Custom CNN (128)</td><td>Local</td><td>Cheap, iterative, core learning objective</td></tr>
+    <tr><td>2. MobileNetV2 FE (224)</td><td>Local</td><td>Fastest transfer-learning run; validates the pipeline</td></tr>
+    <tr><td>3. MobileNetV2 FT (224)</td><td>Local</td><td>Fits comfortably</td></tr>
+    <tr><td>4. EfficientNetB0 FE (224)</td><td>Local</td><td>Fits</td></tr>
+    <tr><td>5. EfficientNetB0 FT (224)</td><td>Local (cloud if slow)</td><td>Fits at batch 8–16</td></tr>
+    <tr><td>6. ResNet50 FE (224)</td><td>Local</td><td>Fits</td></tr>
+    <tr><td>7. <strong>ResNet50 FT (224)</strong></td><td><strong>Kaggle</strong></td><td>4 GB is marginal; it is also your longest run, so cloud risk is lowest there</td></tr>
+  </tbody>
+</table>
+
+<div class="box good">
+  <strong>Verdict on model selection: keep all four architectures and all seven experiments.</strong>
+  The matrix is academically well-balanced — baseline (scratch) + efficiency (MobileNetV2) + residuals (ResNet50) +
+  modern scaling (EfficientNetB0), each with feature-extraction versus fine-tuning where meaningful. Do not shrink it to
+  "look safe": re-balance <em>where</em> the runs happen instead.
+</div>
+
+<p><strong>Alternatives, if you want to save time (not required):</strong></p>
+<ul>
+  <li><strong>ResNet18 instead of ResNet50</strong> — 11.7 M params, 45 MB; everything becomes local, but you lose academic weight.
+      Not recommended: ResNet50 FE is already easy for you.</li>
+  <li><strong>Drop ResNet50 FT</strong> — six experiments, still defensible, but the FE↔FT comparison is then incomplete for one model.
+      Kaggle solves this cheaply, so keep seven.</li>
+  <li><strong>Do not drop to 160 px</strong> unless the benchmark proves you must — it weakens the comparison.</li>
+</ul>
+
+<!-- ============================ G/H ============================ -->
+<h2>G. Local Training versus Colab versus Kaggle</h2>
+<table>
+  <thead>
+    <tr><th style="width:16%">Criterion</th><th style="width:28%">A — All local</th><th style="width:28%">B — Hybrid (recommended)</th><th style="width:28%">C — All cloud</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Cost</strong></td><td>Free</td><td>Free</td><td>Free tiers; Colab Pro ≈ 10 USD/month</td></tr>
+    <tr><td><strong>GPU</strong></td><td>GTX 1650, 4 GB, no Tensor Cores</td><td>Local for light runs + Kaggle T4/P100 16 GB for heavy ones</td><td>Kaggle T4×2 / P100 16 GB; Colab T4 16 GB</td></tr>
+    <tr><td><strong>Storage</strong></td><td>D: 73.9 GB free (sufficient)</td><td>Same, dataset stays local</td><td>Kaggle 20 GB working dir; dataset already hosted</td></tr>
+    <tr><td><strong>Training time (7 exp.)</strong></td><td>11–13 GPU-h + thermals + OOM retries</td><td>≈4–6 h local + ≈2 h cloud</td><td>≈2–3 h total, but setup repeats every session</td></tr>
+    <tr><td><strong>Reproducibility</strong></td><td class="tag-good">Excellent (one machine, one seed)</td><td class="tag-good">Good, if code lives in git and cloud pulls it</td><td class="tag-bad">Risky — ephemeral VMs, version drift, session kills</td></tr>
+    <tr><td><strong>Ease of use</strong></td><td class="tag-good">Simple</td><td class="tag-mid">One extra skill: Kaggle notebooks + dataset attach</td><td class="tag-bad">Quotas, timeouts, reinstalls</td></tr>
+    <tr><td><strong>Limits</strong></td><td>4 GB VRAM, 6C CPU, single disk</td><td>—</td><td>Kaggle: 30 GPU-h/week, 9–12 h sessions, 20 GB · Colab free: ~4 h sessions, ~12 h total</td></tr>
+    <tr><td><strong>Main risks</strong></td><td>ResNet50 FT OOM, throttling, C: full</td><td>Dataset present on two machines — solved by keeping one canonical local copy and letting Kaggle use its own hosted copy</td><td>Losing results when a session ends</td></tr>
+  </tbody>
+</table>
+
+<div class="box good">
+  <strong>Recommendation: Option B — Hybrid.</strong>
+  <ul>
+    <li><strong>Local (D:\projet_dl):</strong> all code, the dataset, preprocessing, Custom CNN, MobileNetV2 ×2,
+        EfficientNetB0 ×2, ResNet50 FE, the entire dashboard, all evaluation and the report.</li>
+    <li><strong>Kaggle:</strong> ResNet50 fine-tuning, plus a fallback if any local run fails. Food-101 is already hosted as a public
+        Kaggle dataset, so no 5 GB upload is needed — just "Add dataset".</li>
+    <li><strong>Discipline that makes hybrid safe:</strong> one framework, one source tree, pushed to GitHub. Cloud notebooks only
+        <code>git clone</code> + <code>pip install -r requirements.txt</code> + <code>python -m src.training.train --config configs/resnet50_ft.yaml</code>.
+        No duplicated training code — ever.</li>
+    <li><strong>Why Kaggle over Colab:</strong> 30 GPU-h/week per account (≈60 for your team), persistent datasets and outputs,
+        16 GB VRAM. Colab is an acceptable fallback but offers less free GPU time and no persistent storage.</li>
+  </ul>
+</div>
+
+<h2>H. Framework Decision — PyTorch</h2>
+<table>
+  <thead><tr><th style="width:26%">Criterion</th><th style="width:37%">TensorFlow / Keras 2.21</th><th style="width:37%">PyTorch 2.12</th></tr></thead>
+  <tbody>
+    <tr><td>GPU on this Windows laptop</td><td class="tag-bad">Impossible natively (verified: TF ≥ 2.11 has no Windows GPU build). WSL2 + driver update only — a beginner trap.</td><td class="tag-good">Works natively; one correct wheel install</td></tr>
+    <tr><td>GPU on Kaggle / Colab</td><td class="tag-good">Yes</td><td class="tag-good">Yes</td></tr>
+    <tr><td>Pretrained weights</td><td><code>keras.applications</code></td><td><code>torchvision.models</code></td></tr>
+    <tr><td>Mixed precision</td><td><code>mixed_float16</code></td><td><code>torch.amp</code> + <code>GradScaler</code></td></tr>
+    <tr><td>Debuggability for beginners</td><td>Good</td><td>Better error messages, clearer control flow</td></tr>
+  </tbody>
+</table>
+<p><strong>Verdict: PyTorch.</strong> The deciding factor is not preference — it is that TensorFlow is a dead end <em>on this laptop</em>,
+while PyTorch has a clean native path. Choosing TF would force WSL2 or all-cloud, both adding failure modes you do not need.</p>
+<div class="box note">
+  <strong>Two ways to satisfy the GPU requirement — you choose:</strong>
+  <ol>
+    <li><strong>Update the NVIDIA driver to ≥ 525</strong> (currently 512.78, from 2022), then install current CUDA PyTorch wheels. <em>Recommended.</em></li>
+    <li><strong>Keep driver 512.78</strong> and install an older CUDA 11.8 PyTorch build (<code>torch ≤ 2.7.x</code>). No driver change, slightly older library stack.</li>
+  </ol>
+  Also note: your installed <strong>Keras 3</strong> can run on the PyTorch backend (<code>KERAS_BACKEND=torch</code>) if you strongly prefer the Keras API,
+  but plain PyTorch is clearer for training loops and dashboard inference.
+</div>
+<p><strong>Python version:</strong> stay on <strong>3.12</strong> (verified working; both frameworks support it). Avoid 3.13 — wheel availability for
+some libraries is still uneven. Use a dedicated venv at <code>D:\projet_dl\.venv</code>, not the system install and not Anaconda base.</p>
+
+<!-- ============================ I ============================ -->
+<h2 class="pagebreak">I. Improved Project Architecture</h2>
+<p>Your planned structure is a sound starting point. Four problems would bite you later:</p>
+<ul>
+  <li><strong>The dataset lives inside the repository</strong> — 5.5 GB makes git unusable.</li>
+  <li><strong>No configuration layer</strong> — seven experiments with hard-coded settings cannot be reproduced or cited.</li>
+  <li><strong>No run identity</strong> — "which <code>model.h5</code> is which?" is the most common student failure.</li>
+  <li><strong>Notebooks will silently duplicate <code>src/</code> code</strong>, producing irreproducible results.</li>
+</ul>
+<div class="tree">D:\projet_dl\                          # repo root (code only — small)
+│
+├── data\                              # git-ignored placeholder
+│   └── README.md                      # explains where the real data lives
+│
+├── configs\                           # NEW — one YAML per experiment
+│   ├── base.yaml                      # seed, paths, num_classes, workers
+│   ├── cnn_scratch.yaml
+│   ├── mobilenetv2_fe.yaml   ├── mobilenetv2_ft.yaml
+│   ├── resnet50_fe.yaml      ├── resnet50_ft.yaml
+│   └── efficientnetb0_fe.yaml ├── efficientnetb0_ft.yaml
+│
+├── src\
+│   ├── __init__.py
+│   ├── config.py                      # load/merge/validate YAML -> dataclass
+│   ├── seed.py                        # random, numpy, torch, cudnn determinism
+│   ├── paths.py                       # single source of truth for all paths
+│   ├── data\
+│   │   ├── split.py                   # build stratified train/val CSV ONCE
+│   │   ├── datasets.py                # Food101Dataset
+│   │   ├── transforms.py              # train/eval transforms per model
+│   │   └── loaders.py                 # DataLoader factory
+│   ├── models\
+│   │   ├── registry.py                # name -> (builder, input size, weights)
+│   │   ├── custom_cnn.py
+│   │   ├── transfer.py                # mobilenetv2 / resnet50 / efficientnetb0
+│   │   └── freeze.py                  # freeze / unfreeze strategies
+│   ├── training\
+│   │   ├── trainer.py                 # loop, AMP, grad accumulation, early stop
+│   │   ├── callbacks.py               # best-checkpoint, history, timing
+│   │   └── train.py                   # CLI: --config configs/xxx.yaml
+│   ├── evaluation\
+│   │   ├── evaluate.py                # test-set -> metrics.json + reports
+│   │   ├── metrics.py                 # accuracy, macro P/R/F1, top-k
+│   │   └── plots.py                   # curves, confusion matrix, per-class bars
+│   └── utils\ (logging.py, benchmark.py)
+│
+├── scripts\
+│   ├── prepare_data.py                # extract/verify (asks before deleting)
+│   ├── make_splits.py                 # 68,175 / 7,575 stratified, seed 42
+│   ├── benchmark.py                   # VRAM / step-time probe
+│   └── build_metrics_table.py         # merge runs -> results/metrics.csv
+│
+├── notebooks\                         # EXPLORATION ONLY — imports from src
+│   ├── 01_data_exploration.ipynb  ...  07_model_comparison.ipynb
+│
+├── saved_models\                      # git-ignored
+│   └── &lt;run_id&gt;\                     # e.g. mobilenetv2_ft_20261116_1430
+│       ├── best.pt                    # only best (+ optional last)
+│       ├── config.yaml                # exact config snapshot
+│       └── class_names.json           # mandatory for correct inference
+│
+├── results\
+│   ├── histories\&lt;run_id&gt;.json        # per-epoch loss/acc/lr/time
+│   ├── metrics\&lt;run_id&gt;.json          # test metrics + per-class report
+│   ├── confusion_matrices\&lt;run_id&gt;.png
+│   └── metrics.csv                    # dashboard's single source of truth
+│
+├── dashboard\
+│   ├── app.py                         # multipage entry
+│   ├── pages\ (1_Overview ... 5_Food_Prediction)
+│   └── utils\ (registry.py, loaders.py, predict.py)
+│
+├── tests\ (test_splits.py, test_model_io.py)
+├── .gitignore                         # data/, saved_models/, results/*, .venv/
+├── requirements.txt                   # pinned
+├── README.md
+└── run.ps1                            # prepare / split / train / evaluate / dashboard</div>
+
+<h3>Why each change matters for your grade</h3>
+<ol>
+  <li><strong>Dataset outside the repo</strong> — <code>data_root: D:/datasets/food-101</code> in <code>configs/base.yaml</code>.</li>
+  <li><strong>One YAML per experiment</strong> — the reproducibility artifact your report can cite, and it enables zero-code-change cloud runs.</li>
+  <li><strong><code>run_id</code> folders with a config snapshot</strong> — no ambiguity about which file is which model.</li>
+  <li><strong>Notebooks call <code>src/</code></strong> — prevents two slightly different training loops.</li>
+  <li><strong><code>results/metrics.csv</code> as the single contract</strong> — the dashboard never imports training code.</li>
+  <li><strong><code>splits.csv</code> saved once</strong> — one stratified split (seed 42) shared by all runs; this is what makes the comparison fair.
+      Do not use <code>validation_split=</code>, which is order-dependent and easy to misuse.</li>
+  <li><strong><code>scripts/benchmark.py</code></strong> — lets your report quote measured VRAM and step times instead of guesses.</li>
+</ol>
+
+<!-- ============================ J ============================ -->
+<h2>J. Dashboard Feasibility (Streamlit)</h2>
+<p>All five pages are realistic and appropriate — roughly 1–2 days of work for two students.</p>
+<table>
+  <thead><tr><th style="width:22%">Page</th><th style="width:34%">Data source</th><th style="width:16%">Loads a model?</th><th style="width:28%">Notes</th></tr></thead>
+  <tbody>
+    <tr><td>1. Overview</td><td><code>results/metrics.csv</code>, static text</td><td>No</td><td>Instant</td></tr>
+    <tr><td>2. Model Comparison</td><td><code>metrics.csv</code>: accuracy, macro P/R/F1, train time, size, latency</td><td>No</td><td>Latency is precomputed, never measured on page load</td></tr>
+    <tr><td>3. Training Analysis</td><td><code>results/histories/*.json</code></td><td>No</td><td>Curves via Plotly/Matplotlib</td></tr>
+    <tr><td>4. Model Evaluation</td><td><code>metrics/*.json</code>, <code>confusion_matrices/*.png</code>, per-class CSV</td><td>No</td><td>Never recompute the matrix in Streamlit (25,250 images)</td></tr>
+    <tr><td>5. Food Prediction</td><td>User upload</td><td><strong>One, on demand</strong></td><td>Top-3 / top-5; see rules below</td></tr>
+  </tbody>
+</table>
+
+<h3>Rules that keep 4 GB of VRAM safe</h3>
+<ol>
+  <li><strong>Never load all seven models.</strong> Use a lazy, single-slot cache:
+      <pre>@st.cache_resource(max_entries=1)   # only one model resident; LRU evicts the previous
+def load_model(run_id: str):
+    ...  # torch.load(f"{run_id}/best.pt", map_location="cpu")</pre></li>
+  <li><strong>Run inference on the CPU.</strong> MobileNetV2/ResNet50 infer a single image in ~50–300 ms — perfectly interactive —
+      and leave the entire 4 GB of VRAM free. This single decision removes most dashboard risk.</li>
+  <li><strong>Always <code>map_location='cpu'</code></strong> when loading a checkpoint that was saved on a GPU machine.</li>
+  <li><strong>Ship <code>class_names.json</code></strong> beside every checkpoint so label index 37 always maps to the right food.</li>
+  <li><strong>Use <code>@st.cache_data</code></strong> for CSV/JSON/PNG reads — cheap and safe.</li>
+  <li><strong>Precompute everything expensive</strong> in scripts (test metrics, latency, model size, confusion matrices). Streamlit displays only.</li>
+  <li><strong><code>num_workers=0</code> inside Streamlit</strong> on Windows — worker processes and Streamlit's script runner do not mix well.</li>
+</ol>
+<p>Hard requirement restated: the dashboard <strong>loads saved models and results</strong>; it must never retrain or re-evaluate.</p>
+
+<!-- ============================ K ============================ -->
+<h2>K. Risks and Solutions</h2>
+<table>
+  <thead><tr><th style="width:4%">#</th><th style="width:30%">Risk / likely error</th><th style="width:22%">Cause</th><th style="width:44%">Solution</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><code>OSError: [Errno 28] No space left on device</code>; pip or Windows Update fails</td><td>C: has 1.7 GB free</td>
+        <td>Free ≥ 10 GB on C: (hibernation 6.3 GB, pip cache 1.45 GB, Disk Cleanup). Install everything to D:.</td></tr>
+    <tr><td>2</td><td><code>Torch not compiled with CUDA enabled</code>; <code>cuda.is_available() == False</code></td><td>CPU-only wheel installed (verified)</td>
+        <td>Install a CUDA wheel, e.g. <code>pip install torch torchvision --index-url .../whl/cu126</code>, after the driver decision; re-run the check.</td></tr>
+    <tr><td>3</td><td><code>CUDA driver version is insufficient for CUDA runtime version</code></td><td>Driver 512.78 (CUDA 11.6) vs modern cu12x wheels needing ≥ 525</td>
+        <td>Update the driver (recommended) or pin a CUDA 11.8 wheel. Ask before either.</td></tr>
+    <tr><td>4</td><td>TF: <code>Could not load library cudnn_cnn_infer64_8.dll</code>; GPU list permanently empty</td><td>TF ≥ 2.11 has no native-Windows GPU build (verified)</td>
+        <td>Do not fight it. Use PyTorch locally; use TF only in the cloud.</td></tr>
+    <tr><td>5</td><td><code>torch.cuda.OutOfMemoryError: Tried to allocate ...</code></td><td>Batch too large for 4 GB</td>
+        <td>Halve the batch, enable AMP, set <code>PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True</code>, call <code>torch.cuda.empty_cache()</code>, or use gradient accumulation.</td></tr>
+    <tr><td>6</td><td>"The paging file is too small"; system freezes</td><td>16 GB RAM + low disk + many workers</td>
+        <td><code>num_workers=4</code>, close Chrome during training, page file already on D:, never preload the dataset into RAM.</td></tr>
+    <tr><td>7</td><td>Frozen process; <code>DataLoader worker (pid ...) is killed</code></td><td>Windows <code>spawn</code> start method</td>
+        <td>Guard entry code with <code>if __name__ == "__main__":</code>, use <code>persistent_workers=True</code>, reduce workers, <code>num_workers=0</code> in Streamlit.</td></tr>
+    <tr><td>8</td><td>Training very slow (e.g. 40 min/epoch)</td><td>CPU-only execution, or I/O-bound pipeline</td>
+        <td>Run the benchmark. GPU utilisation &lt; 30 % with a pegged CPU means prefetch/resize cache is needed; a false <code>cuda.is_available()</code> means risk #2.</td></tr>
+    <tr><td>9</td><td>Thermal throttling; GPU at 90 °C</td><td>Laptop cooling under sustained load</td>
+        <td>Hard surface, elevated, checkpoint each epoch, cap epochs, monitor with <code>nvidia-smi</code>.</td></tr>
+    <tr><td>10</td><td>Model fails to load in the dashboard</td><td>Custom layers, <code>Lambda</code> layers, GPU-saved weights</td>
+        <td>Save <code>state_dict</code> and rebuild via <code>src.models.registry</code>; ship <code>class_names.json</code>; validate with <code>tests/test_model_io.py</code>.</td></tr>
+    <tr><td>11</td><td>Validation metrics suspiciously high</td><td>Leakage or a split that changed between runs</td>
+        <td>One <code>splits.csv</code>, one seed, and a test asserting train ∩ val = ∅.</td></tr>
+    <tr><td>12</td><td>Results vary wildly between runs</td><td>Unseeded RNG, non-deterministic loading order</td>
+        <td>Seed everything in <code>src/seed.py</code>, pass <code>worker_init_fn</code> and a seeded <code>generator</code> to the DataLoader; log the seed in <code>config.yaml</code>.</td></tr>
+    <tr><td>13</td><td>Cloud results differ from local</td><td>Divergent code copies</td>
+        <td>One git repo; cloud runs <code>git clone</code> + pinned requirements + <code>python -m src.training.train --config ...</code>. Never edit training code in the cloud.</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================ L ============================ -->
+<h2 class="pagebreak">L. Step-by-Step Implementation Plan</h2>
+<p class="small">Nothing in this plan has started. Each phase begins only after your approval.</p>
+
+<h3>Phase 0 — Unblock (30–60 min, requires your permission)</h3>
+<ol>
+  <li>Decide on C: cleanup (hibernation / pip cache / Anaconda). I provide exact commands; you approve or run them.</li>
+  <li>Decide the GPU path: (a) driver ≥ 525 → current CUDA PyTorch <em>(recommended)</em>, or (b) keep the driver → CUDA 11.8 wheel.</li>
+  <li>Create <code>D:\projet_dl\.venv</code> with Python 3.12 and install pinned dependencies <strong>on D:</strong>.</li>
+  <li>Verify: <code>torch.cuda.is_available() → True</code>, <code>get_device_name(0) → NVIDIA GeForce GTX 1650</code>.</li>
+  <li>Run the C.4 benchmark and record measured VRAM/step times — replacing every estimate with fact.</li>
+</ol>
+
+<h3>Phase 1 — Data (2–3 h)</h3>
+<ol start="6">
+  <li>Download Food-101 to <code>D:\datasets\</code> (≈5 GB), verify integrity, extract (≈5.5 GB).</li>
+  <li>Run <code>scripts/make_splits.py</code> → stratified 68,175 / 7,575 with <code>splits.csv</code>, seed 42. Verify counts and zero overlap.</li>
+  <li><code>01_data_exploration.ipynb</code>: class distribution, sample grid, image-size statistics, duplicate check — capture figures for the report.</li>
+</ol>
+
+<h3>Phase 2 — Infrastructure (≈1 day)</h3>
+<ol start="9">
+  <li>Build the <code>src/</code> skeleton: <code>config.py</code>, <code>seed.py</code>, <code>paths.py</code>, <code>data/</code>, <code>models/registry.py</code>.</li>
+  <li>Smoke-test every model builder with 2 images and 2 steps — no real training, catches architecture bugs early.</li>
+  <li>Add <code>tests/test_splits.py</code> and <code>tests/test_model_io.py</code>.</li>
+</ol>
+
+<h3>Phase 3 — Baselines (1–2 days)</h3>
+<ol start="12">
+  <li>Custom CNN @128, batch 64, ~25 epochs.</li>
+  <li>Validate the transfer-learning trainer (AMP, early stopping, best-checkpoint) on MobileNetV2 FE.</li>
+  <li>Run <code>evaluate.py</code> on the 25,250-image test set → <code>metrics.json</code> + confusion matrix.
+      <strong>Lock the evaluation contract once</strong>, then reuse it for every model.</li>
+</ol>
+
+<h3>Phase 4 — Experiment matrix (3–5 days, mostly unattended)</h3>
+<ol start="15">
+  <li>MobileNetV2 FT → EfficientNetB0 FE → EfficientNetB0 FT → ResNet50 FE (all local).</li>
+  <li>ResNet50 FT on Kaggle: identical config file, code pulled from git.</li>
+  <li>After each run, <code>build_metrics_table.py</code> appends to <code>results/metrics.csv</code>.</li>
+</ol>
+
+<h3>Phase 5 — Dashboard (1–2 days)</h3>
+<ol start="18">
+  <li>Pages 1–4 first (pure artifact readers), then page 5 (single model, CPU inference, cached).</li>
+</ol>
+
+<h3>Phase 6 — Write-up (1–2 days)</h3>
+<ol start="19">
+  <li>Comparison table, learning curves, confusion matrices, per-class analysis, FE-versus-FT discussion,
+      efficiency-versus-accuracy discussion, explicit hardware limitations, reproducibility statement.</li>
+</ol>
+
+<div class="box">
+  <strong>Estimated total: 10–14 working days</strong> for two students, with training running in the background —
+  provided Phase 0 is resolved first.
+</div>
+
+<!-- ============================ M ============================ -->
+<h2>M. Final Verdict</h2>
+<table>
+  <thead><tr><th style="width:5%">#</th><th style="width:33%">Question</th><th style="width:62%">Answer</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>1</strong></td>
+      <td>Can my PC handle this project?</td>
+      <td><strong>Yes — with two fixes.</strong> The hardware (i7-9750H, 16 GB RAM, GTX 1650 4 GB, NVMe) is a legitimate
+          entry-level deep learning laptop. The <em>current environment</em> cannot run it: PyTorch is CPU-only, TensorFlow cannot
+          reach the GPU on Windows at all, and C: has 1.7 GB free.</td>
+    </tr>
+    <tr>
+      <td><strong>2</strong></td>
+      <td>Can it train all seven experiments?</td>
+      <td><strong>Six comfortably locally; the seventh is marginal.</strong> All seven are feasible if ResNet50 fine-tuning runs on Kaggle.
+          All seven strictly locally is possible but fragile (OOM retries plus throttling, ~13 GPU-hours). On CPU it is impossible:
+          250–700 hours.</td>
+    </tr>
+    <tr>
+      <td><strong>3</strong></td>
+      <td>Which models should we keep?</td>
+      <td><strong>All four architectures.</strong> Baseline (Custom CNN) + efficiency (MobileNetV2) + residuals (ResNet50) +
+          modern scaling (EfficientNetB0) is a complete, defensible academic story. Replacing ResNet50 with ResNet18 saves little
+          (FE is already easy) and costs academic weight.</td>
+    </tr>
+    <tr>
+      <td><strong>4</strong></td>
+      <td>What should we change?</td>
+      <td>
+        Framework → <strong>PyTorch</strong> · Python 3.12 in a dedicated venv on D: · all artifacts on D: ·
+        dataset outside the repo · <strong>224 px for every pretrained model, 128 px for the Custom CNN</strong> ·
+        batch sizes 64 / 32 / 16 / 8 · AMP everywhere · best+last checkpoints only ·
+        one stratified <code>splits.csv</code> (seed 42) with the test set locked · configs + <code>src/</code> CLI for reproducibility ·
+        <strong>fix C: before installing anything</strong>.
+      </td>
+    </tr>
+    <tr>
+      <td><strong>5</strong></td>
+      <td>Should we use Google Colab or Kaggle?</td>
+      <td><strong>Kaggle, within a hybrid strategy.</strong> 30 GPU-hours/week per account (≈60 for two students), 16 GB VRAM,
+          Food-101 already hosted (no 5 GB upload), persistent outputs. Use it for ResNet50 fine-tuning and as a fallback.
+          Colab is an acceptable backup.</td>
+    </tr>
+    <tr>
+      <td><strong>6</strong></td>
+      <td>Best strategy given our hardware and academic objectives?</td>
+      <td><strong>Hybrid, PyTorch-first, 224 px, seven experiments — six local, one cloud.</strong> Spend the time you save on what
+          actually earns marks: a fair comparison (one split, one resolution, one evaluation protocol, seeded runs),
+          clean per-class analysis, a genuinely useful dashboard, and honest discussion of the 4 GB constraint.
+          "We measured, we adapted, here is the trade-off" is exactly what separates a senior project from a notebook.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ============================ N ============================ -->
+<h2>N. Decisions Required Before Any Work Begins</h2>
+<p>No change has been made to your machine. To proceed, please answer three questions:</p>
+
+<div class="box crit">
+  <p style="margin-top:0"><strong>1. Drive C: cleanup.</strong> May I run or guide the following?</p>
+  <ul>
+    <li><code>powercfg -h off</code> — frees 6.3 GB (reversible)</li>
+    <li><code>py -3.12 -m pip cache purge</code> — frees 1.45 GB</li>
+    <li>Windows Disk Cleanup (<code>cleanmgr</code>) recommendations</li>
+    <li>And what should happen with the 14.6 GB Anaconda installation on C:?</li>
+  </ul>
+  <p><strong>2. GPU path.</strong> Choose one:</p>
+  <ul>
+    <li><strong>(a)</strong> Update the NVIDIA driver to ≥ 525, then install current CUDA PyTorch — <em>recommended</em>.</li>
+    <li><strong>(b)</strong> Keep driver 512.78 and install the older CUDA 11.8 PyTorch build.</li>
+  </ul>
+  <p style="margin-bottom:0"><strong>3. Framework.</strong> Confirm <strong>PyTorch</strong> (recommended), or tell me you must use
+  TensorFlow/Keras and I will design the WSL2 / cloud-only alternative.</p>
+</div>
+
+<p>On confirmation I will begin with <strong>Phase 0 only</strong> — environment verification and the VRAM benchmark —
+and we will review the measured numbers before a single training run starts.</p>
+
+<div class="footer-note">
+  <strong>Audit integrity statement.</strong> Every value marked VERIFIED was obtained during this audit from read-only queries
+  (<code>nvidia-smi</code>, WMI/CIM, <code>Get-Volume</code>, <code>pip list</code>, import checks, directory size scans).
+  Values marked ESTIMATE are typical figures for this class of hardware and are not measured on this machine;
+  Section C.4 explains how to replace them with measurements. No packages were installed, no drivers or CUDA components changed,
+  no training executed, and no files deleted.
+  <br><br>
+  Report generated 16 November 2026 · Food-101 Deep Learning Project · Hardware &amp; Feasibility Audit v1.0
+</div>
+
+</body>
+</html>
+

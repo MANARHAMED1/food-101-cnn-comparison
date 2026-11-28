@@ -1,0 +1,13 @@
+# E1 -- custom CNN, random init, full training (CP4 G4.1)
+# All approved constants (128 px, batch 64, FP32, seed 42, 50 epochs) come from
+# src/food101/config.py and are enforced; only the experiment identity differs.
+experiment:
+  id: E1
+  name: e1_custom_cnn_scratch
+  family: e1
+  init: scratch
+  mode: scratch
+  level: L0
+  notes: >-
+    Custom CNN baseline, 8 convolution layers, BatchNorm in normal training mode,
+    random initialisation. GAP -> Dropout(0.2) -> Linear(256, 101).

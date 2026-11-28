@@ -1,0 +1,5 @@
+# Dashboard-local scratch space only. The dashboard never writes to the
+# protected experiment tree.
+.cache/
+__pycache__/
+*.pyc

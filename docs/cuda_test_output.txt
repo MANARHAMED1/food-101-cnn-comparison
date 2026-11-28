@@ -1,0 +1,77 @@
+﻿
+=== 1. VERSIONS ===
+python           : 3.12.0 | Windows-11-10.0.22631-SP0
+torch            : 2.7.1+cu118
+torchvision      : 0.22.1+cu118
+torch.version.cuda: 11.8
+cudnn version    : 90100
+cudnn enabled    : True
+cuda available   : True
+device count     : 1
+
+=== 2. DEVICE PROPERTIES ===
+name             : NVIDIA GeForce GTX 1650
+compute capability: 7.5
+total memory     : 4096 MiB
+multi-processors : 16
+L2 cache         : 1.0 MiB
+torch cuda driver: 11.8
+
+=== 3. REAL TENSOR OPERATION ===
+shape            : (1000000,) | dtype: torch.float32 | device: cuda:0
+c[0], c[-1]      : 1.0 500000.5
+sum              : 250000769024.0
+value check      : PASS (expected 1.0)
+
+=== 4. NUMERICAL AGREEMENT GPU vs CPU (small matmul) ===
+max abs diff     : 4.1961669921875e-05
+allclose(1e-4)   : True
+
+=== 5. MATMUL TIMING (FP32, 4096x4096) ===
+avg time / matmul: 80.47 ms
+achieved         : 1707.9 GFLOPS (FP32)
+peak VRAM here   : 276 MiB
+
+=== 6. AMP (fp16) MATMUL TIMING ===
+avg time / matmul: 328.81 ms
+achieved         : 418.0 GFLOPS (fp16)
+speedup vs FP32  : 0.24 x
+
+=== 7. cuDNN CONVOLUTION (real kernel) ===
+input/output     : (8, 3, 128, 128) -> (8, 32, 128, 128)
+avg time / conv  : 0.52 ms
+images/sec (just conv, bs8): 15382.1
+finite output    : True
+
+=== 8. TRANSFER BANDWIDTH (H2D / D2H, 256 MiB) ===
+H2D              : 1.63 GiB/s
+D2H              : 4.01 GiB/s
+
+=== 9. BACKWARD PASS SANITY (gradients flow) ===
+loss finite      : True
+grad exists      : True
+grad finite      : True
+grad abs mean    : 0.008968648500740528
+
+=== 10. FLAGS / FINAL MEMORY ===
+cudnn.allow_tf32 : True
+matmul.allow_tf32: False
+cudnn.benchmark  : False
+peak allocated   : 493 MiB
+peak reserved    : 522 MiB
+
+RESULT: ALL CUDA/CUDNN TESTS COMPLETED
+
+=== 11. AMP vs FP32 ON REAL ARCHITECTURES (supplementary, random weights) ===
+Captured: 2026-11-17 16:17:52
+arch,bs,res,precision,ms_per_step,imgs_per_s,peak_vram_MiB
+mobilenet_v2,8,128,FP32,30.1,266.1,256
+mobilenet_v2,8,128,AMP-fp16,36.8,217.4,151
+mobilenet_v2,16,128,FP32,40.3,397.0,460
+mobilenet_v2,16,128,AMP-fp16,57.1,280.3,252
+efficientnet_b0,8,128,FP32,44.0,181.8,304
+efficientnet_b0,8,128,AMP-fp16,54.2,147.6,192
+efficientnet_b0,16,128,FP32,57.7,277.4,536
+efficientnet_b0,16,128,AMP-fp16,78.7,203.3,311
+
+Note: random weights, no data loading ù compute/memory behaviour only.

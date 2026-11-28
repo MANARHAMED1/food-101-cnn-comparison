@@ -1,0 +1,11 @@
+# E5 -- EfficientNetB0, ImageNet V1, frozen backbone (L0)
+experiment:
+  id: E5
+  name: e5_efficientnet_b0_frozen_l0
+  family: efficientnet_b0
+  init: imagenet_v1
+  mode: frozen
+  level: L0
+  notes: >-
+    Explicit EfficientNet_B0_Weights.IMAGENET1K_V1, stochastic depth p=0.0.
+    Backbone fully frozen (head only), BN running statistics frozen.

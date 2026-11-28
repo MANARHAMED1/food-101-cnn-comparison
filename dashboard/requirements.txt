@@ -1,0 +1,12 @@
+# Dashboard runtime dependencies
+#
+# These three packages were installed into the existing project virtual
+# environment (D:\projet_dl\.venv). numpy is already pinned by the training
+# environment and is intentionally not listed here.
+#
+# torch and torchvision are NOT dashboard dependencies. The dashboard must never
+# import them.
+
+streamlit==1.67.0
+plotly==6.9.0
+pandas==3.0.3

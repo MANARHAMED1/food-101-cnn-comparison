@@ -1,0 +1,9 @@
+rep,pin,nb,img_per_s,status
+0,False,False,419.5,OK
+0,False,True,422.7,OK
+0,True,False,439.5,OK
+0,True,True,444.7,OK
+1,False,False,426.0,OK
+1,False,True,427.2,OK
+1,True,False,442.9,OK
+1,True,True,444.4,OK

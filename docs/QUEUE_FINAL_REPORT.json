@@ -1,0 +1,311 @@
+{
+  "finished": "2026-11-18T10:23:08",
+  "started": "2026-11-18T01:22:46",
+  "experiments": {
+    "E2": {
+      "run_dir": "D:\\projet_dl\\outputs\\runs\\E2_scratch_L0_20261118-012258_b519db3e",
+      "summary_exists": true,
+      "best_val_loss": 1.444243476933772,
+      "epochs_run": 45,
+      "global_step": 47970,
+      "stopped_early": true,
+      "thermal": {
+        "threshold_c": 94.0,
+        "max_temperature_c": 87.0,
+        "samples": 541,
+        "last": {
+          "timestamp": "2026-11-18T03:34:28",
+          "temperature_c": 84.0,
+          "utilization_pct": 99.0,
+          "memory_used_mib": 2871.0,
+          "memory_total_mib": 4096.0,
+          "power_w": 45.97,
+          "clock_mhz": 1476.0
+        }
+      },
+      "best_epoch": 37,
+      "best_val_top1": 0.643564,
+      "best_val_top5": 0.867195,
+      "best_macro_f1": 0.641165,
+      "final_val_loss": 1.449252,
+      "final_val_top1": 0.646073,
+      "final_val_top5": 0.870495,
+      "final_macro_f1": 0.643907,
+      "peak_gpu_temp_c": 87.0,
+      "peak_reserved_mib": 1812.0,
+      "max_ram_used_gib": 12.01,
+      "min_disk_free_gib": 48.04,
+      "total_epoch_secs": 7897.7,
+      "metrics_rows": 45,
+      "metrics_header_has_ram_disk": true,
+      "checkpoints": {
+        "best.pt": {
+          "sha256": "2bb4fabb131051e2028320b63648113768be791afff3843d5dfa62765c1c5f61",
+          "bytes": 28597946
+        },
+        "last.pt": {
+          "sha256": "4a9744906f918774cf328f390fb17805d8a865763fd8190edcb3c297d66378d3",
+          "bytes": 28597946
+        },
+        "best.json": {
+          "sha256": "1f392b7c93267efdba4793c004e5da1642a5794289dad3284647fbcb63253edf",
+          "bytes": 27632
+        },
+        "last.json": {
+          "sha256": "a70bc7697852caaf1d2c615efdad7488dcf036e3d310812b2ce19674e8e99d83",
+          "bytes": 33495
+        }
+      },
+      "exit_code": 0,
+      "monitor_csv": "D:\\projet_dl\\outputs\\monitors\\E2_monitor.csv",
+      "monitor_samples": 3810,
+      "monitor_peak_temp_c": 87.0,
+      "monitor_min_disk_gib": 48.04,
+      "monitor_peak_ram_gib": 12.38
+    },
+    "E3": {
+      "run_dir": "D:\\projet_dl\\outputs\\runs\\E3_frozen_L0_20261118-033459_63bf0c67",
+      "summary_exists": true,
+      "best_val_loss": 1.8695766572196886,
+      "epochs_run": 30,
+      "global_step": 31980,
+      "stopped_early": false,
+      "thermal": {
+        "threshold_c": 94.0,
+        "max_temperature_c": 82.0,
+        "samples": 361,
+        "last": {
+          "timestamp": "2026-11-18T07:29:48",
+          "temperature_c": 78.0,
+          "utilization_pct": 38.0,
+          "memory_used_mib": 1377.0,
+          "memory_total_mib": 4096.0,
+          "power_w": 51.2,
+          "clock_mhz": 1777.0
+        }
+      },
+      "best_epoch": 27,
+      "best_val_top1": 0.53571,
+      "best_val_top5": 0.786139,
+      "best_macro_f1": 0.528089,
+      "final_val_loss": 1.877542,
+      "final_val_top1": 0.531353,
+      "final_val_top5": 0.788515,
+      "final_macro_f1": 0.525404,
+      "peak_gpu_temp_c": 82.0,
+      "peak_reserved_mib": 320.0,
+      "max_ram_used_gib": 11.89,
+      "min_disk_free_gib": 48.02,
+      "total_epoch_secs": 14105.3,
+      "metrics_rows": 30,
+      "metrics_header_has_ram_disk": true,
+      "checkpoints": {
+        "best.pt": {
+          "sha256": "fa06d35842beacc6eccb4922b385c3718ea3f0f8707f9173a761dc17856a8b6c",
+          "bytes": 10696734
+        },
+        "last.pt": {
+          "sha256": "782a5b7dd566148c87afc2c607594ba4ac6581a7e3d6449477cb1c925c9f66a9",
+          "bytes": 10696734
+        },
+        "best.json": {
+          "sha256": "7406a0147a18e512feb6c86d633b9de91a32c0ac3352f4aaade44c5b383de8c3",
+          "bytes": 20318
+        },
+        "last.json": {
+          "sha256": "ea80fb44b13dbdd7c9a3200bb63987200152b19e6e2997645caf251578ad1123",
+          "bytes": 22511
+        }
+      },
+      "exit_code": 0,
+      "monitor_csv": "D:\\projet_dl\\outputs\\monitors\\E3_monitor.csv",
+      "monitor_samples": 2069,
+      "monitor_peak_temp_c": 82.0,
+      "monitor_min_disk_gib": 48.02,
+      "monitor_peak_ram_gib": 12.99
+    },
+    "E4_L3": {
+      "run_dir": "D:/projet_dl/outputs/runs/E4_finetune_L3_20261118-073016_abb4744f",
+      "summary_exists": true,
+      "best_val_loss": 1.3564330649611973,
+      "epochs_run": 19,
+      "global_step": 20254,
+      "stopped_early": true,
+      "thermal": {
+        "threshold_c": 94.0,
+        "max_temperature_c": 87.0,
+        "samples": 229
+      },
+      "best_epoch": 11,
+      "best_val_top1": 0.656766,
+      "best_val_top5": 0.872871,
+      "best_macro_f1": 0.656333,
+      "final_val_loss": 1.459176,
+      "final_val_top1": 0.697426,
+      "final_val_top5": 0.895446,
+      "final_macro_f1": 0.697524,
+      "peak_gpu_temp_c": 87.0,
+      "peak_reserved_mib": 1812.0,
+      "max_ram_used_gib": 12.37,
+      "min_disk_free_gib": 47.96,
+      "total_epoch_secs": 3331.1,
+      "metrics_rows": 19,
+      "metrics_header_has_ram_disk": true,
+      "checkpoints": {
+        "best.pt": {
+          "sha256": "5161f9c9d2ba5731c065a4b1feedd97b26165a3881b72aa2109808745500707f",
+          "bytes": 28597946
+        },
+        "last.pt": {
+          "sha256": "4b959945400d80ae03b0c87956c52df63c88e82540890e2938b1edec16970a14",
+          "bytes": 28597946
+        },
+        "best.json": {
+          "sha256": "7723bc9e7aba29ee9485835a40b2b66785b8df274c01e5a82eff76f14b46e0e9",
+          "bytes": 10240
+        },
+        "last.json": {
+          "sha256": "b70e64fa5c6e1a71952dc0e972a16f2526585078f24dd42306a5796e8abce681",
+          "bytes": 10240
+        }
+      },
+      "exit_code": 0,
+      "monitor_csv": "D:/projet_dl/outputs/monitors/E4_L3_monitor.csv",
+      "monitor_samples": 1608,
+      "monitor_peak_temp_c": 87.0,
+      "monitor_min_disk_gib": 47.96,
+      "monitor_peak_ram_gib": 12.37,
+      "note": "Queue orchestrator initially reported summary.json missing due to a run-dir glob bug; run completed successfully with exit 0. Verified manually."
+    },
+    "E5": {
+      "run_dir": "D:\\projet_dl\\outputs\\runs\\E5_frozen_L0_20261118-082659_1fcb6b1d",
+      "summary_exists": true,
+      "best_val_loss": 1.6419915710660098,
+      "epochs_run": 30,
+      "global_step": 31980,
+      "stopped_early": false,
+      "thermal": {
+        "threshold_c": 94.0,
+        "max_temperature_c": 83.0,
+        "samples": 361,
+        "last": {
+          "timestamp": "2026-11-18T09:38:49",
+          "temperature_c": 81.0,
+          "utilization_pct": 38.0,
+          "memory_used_mib": 1481.0,
+          "memory_total_mib": 4096.0,
+          "power_w": 38.76,
+          "clock_mhz": 1739.0
+        }
+      },
+      "best_epoch": 30,
+      "best_val_top1": 0.588911,
+      "best_val_top5": 0.823366,
+      "best_macro_f1": 0.584653,
+      "final_val_loss": 1.641992,
+      "final_val_top1": 0.588911,
+      "final_val_top5": 0.823366,
+      "final_macro_f1": 0.584653,
+      "peak_gpu_temp_c": 83.0,
+      "peak_reserved_mib": 424.0,
+      "max_ram_used_gib": 12.42,
+      "min_disk_free_gib": 47.93,
+      "total_epoch_secs": 4321.1,
+      "metrics_rows": 30,
+      "metrics_header_has_ram_disk": true,
+      "checkpoints": {
+        "best.pt": {
+          "sha256": "44265ea999809023e411cd93a2f04c826a048acd909d486b91b5856b27b7253a",
+          "bytes": 17883192
+        },
+        "last.pt": {
+          "sha256": "27afdc3c07a378e55060c40151bfde7e6b8579a72dd7903c690f01ef13ca15b7",
+          "bytes": 17883192
+        },
+        "best.json": {
+          "sha256": "7174288419c1356bf088eeae754e3ba3813ce888504f286a8d8fadc7739d82ae",
+          "bytes": 22471
+        },
+        "last.json": {
+          "sha256": "7174288419c1356bf088eeae754e3ba3813ce888504f286a8d8fadc7739d82ae",
+          "bytes": 22471
+        }
+      },
+      "exit_code": 0,
+      "monitor_csv": "D:\\projet_dl\\outputs\\monitors\\E5_monitor.csv",
+      "monitor_samples": 2092,
+      "monitor_peak_temp_c": 84.0,
+      "monitor_min_disk_gib": 47.93,
+      "monitor_peak_ram_gib": 12.52
+    },
+    "E6_L3": {
+      "run_dir": "D:\\projet_dl\\outputs\\runs\\E6_finetune_L3_20261118-093917_d6dc9adc",
+      "summary_exists": true,
+      "best_val_loss": 1.181263460719546,
+      "epochs_run": 12,
+      "global_step": 12792,
+      "stopped_early": true,
+      "thermal": {
+        "threshold_c": 94.0,
+        "max_temperature_c": 87.0,
+        "samples": 145,
+        "last": {
+          "timestamp": "2026-11-18T10:22:43",
+          "temperature_c": 84.0,
+          "utilization_pct": 99.0,
+          "memory_used_mib": 3101.0,
+          "memory_total_mib": 4096.0,
+          "power_w": 46.97,
+          "clock_mhz": 1509.0
+        }
+      },
+      "best_epoch": 4,
+      "best_val_top1": 0.698086,
+      "best_val_top5": 0.89637,
+      "best_macro_f1": 0.697771,
+      "final_val_loss": 1.329284,
+      "final_val_top1": 0.725281,
+      "final_val_top5": 0.911023,
+      "final_macro_f1": 0.725142,
+      "peak_gpu_temp_c": 87.0,
+      "peak_reserved_mib": 2042.0,
+      "max_ram_used_gib": 12.31,
+      "min_disk_free_gib": 47.84,
+      "total_epoch_secs": 2624.1,
+      "metrics_rows": 12,
+      "metrics_header_has_ram_disk": true,
+      "checkpoints": {
+        "best.pt": {
+          "sha256": "f6ec1fc47575fe43a907ff6a34a56d4705f127dcdd37f74f1551f1985b365ddb",
+          "bytes": 50094173
+        },
+        "last.pt": {
+          "sha256": "9c3e144cc2868feca76d94923ca12dd364659d2b60fd8a33ca108625b0fe3ab6",
+          "bytes": 50094173
+        },
+        "best.json": {
+          "sha256": "c48e24dd9a712ef5415b7da40341f72c99d67d4bd68f9cf3237fa9001c9763e7",
+          "bytes": 3538
+        },
+        "last.json": {
+          "sha256": "efb67cbf8621b079b12de78b838943e4e813a132aebe9043d8ff53408e6186db",
+          "bytes": 9408
+        }
+      },
+      "exit_code": 0,
+      "monitor_csv": "D:\\projet_dl\\outputs\\monitors\\E6_L3_monitor.csv",
+      "monitor_samples": 1270,
+      "monitor_peak_temp_c": 87.0,
+      "monitor_min_disk_gib": 47.84,
+      "monitor_peak_ram_gib": 12.44
+    }
+  },
+  "completed": [
+    "E2",
+    "E3",
+    "E4_L3",
+    "E5",
+    "E6_L3"
+  ],
+  "failed": null
+}

@@ -1,0 +1,98 @@
+# Task 0.F — Attempt 1 (ABORTED PRE-FLIGHT) — surviving summary
+
+**Status: NOT A MEASUREMENT RESULT. DO NOT USE FOR ANY THERMAL CONCLUSION.**
+
+**Raw data for this attempt no longer exists.** The harness writes to three fixed
+filenames (`sustain_windows.csv`, `sustain_samples.csv`, `sustain_gpu_mem.csv`).
+Attempt 1's CSVs were overwritten first by a second code-path smoke test and then
+by the authorised AC run. Nothing was deleted deliberately; the files were
+replaced by later runs sharing the same names.
+
+This file records **only** the figures that were actually printed to the console
+during attempt 1. They are reproduced verbatim from the session log. No per-sample
+rows were regenerated — inventing them would fabricate measurements.
+
+---
+
+## Why the attempt was aborted
+
+The pre-flight power-source guard found the laptop running on battery:
+
+| Probe | Value |
+|---|---|
+| `root\wmi BatteryStatus.PowerOnline` | `False` |
+| `.Discharging` | `True` |
+| `.Charging` | `False` |
+| `Win32_Battery.BatteryStatus` | `1` |
+| Battery charge | 79 % |
+
+Under load in that state the GPU drew **30.8 W max** and plateaued at **55 °C**,
+against 50–54 W and 86–87 °C on AC. Throughput was **112.3 img/s** versus
+**211.7 img/s** for the identical configuration on AC (**0.53×**).
+
+A battery run cannot reach thermal steady state, so it measures the battery power
+cap rather than this laptop's thermal behaviour. It was therefore rejected as a
+thermal test, not merely treated as "slow".
+
+---
+
+## Attempt 1 console figures (verbatim, battery, 60 s measure / 15 s windows)
+
+Configuration: EfficientNetB0 finetune, 160 px, bs32, FP32.
+Warm-up: 10 iterations in 12.2 s (26.3 img/s).
+
+| window | t (s) | iters | img/s | ms/iter | loss |
+|---|---|---|---|---|---|
+| w00 | 0.0 | 59 | 118.79 | 269.38 | 3.2562 |
+| w01 | 15.9 | 54 | 112.37 | 284.77 | 3.1878 |
+| w02 | 31.3 | 56 | 110.92 | 288.50 | 3.1886 |
+| w03 | 47.4 | 51 | 107.08 | 298.83 | 3.1904 |
+
+Totals printed: 4 windows, 220 iterations, 63 s wall, mean **112.31 img/s**,
+peak reserved **1,650 MiB**, 0 OOM. Artefacts: 74 NVML samples, 111 counter rows.
+
+Aggregate telemetry over the 64 measure-phase samples, computed at the time:
+
+| metric | min | mean | max |
+|---|---|---|---|
+| temperature °C | 46.0 | 52.2 | 55.0 |
+| graphics clock MHz | 145.0 | 1413.5 | 1721.0 |
+| board power W | 2.7 | 23.9 | 30.8 |
+| GPU util % | 0 | 94.4 | 100 |
+| driver memory MiB | 2844 | 2844 | 2844 |
+
+Throttle flags: `SwPowerCap|SwThermalSlowdown` on **63 / 64** samples, `GpuIdle` on 1.
+P-states: P5 ×32, P3 ×31, P8 ×1.
+
+Note that `SwThermalSlowdown` asserted at **55 °C** here, far below the 94 °C
+threshold — direct evidence that the flag can be raised by *power* management and
+must not be read as a temperature reading.
+
+## Second aborted smoke test (battery, 30 s, `S0F_ALLOW_BATTERY=1`)
+
+Run only to validate code paths; also overwritten.
+
+| window | t (s) | iters | img/s | ms/iter |
+|---|---|---|---|---|
+| w00 | 0.0 | 28 | 55.84 | 573.02 |
+| w01 | 16.1 | 80 | 167.71 | 190.81 |
+
+Printed totals: 2 windows, 108 iterations, 31 s wall, mean 110.36 img/s,
+peak reserved 1,650 MiB, 39 samples, 57 counter rows.
+
+The very low w00 figure is the first-iteration cuDNN/cudaMalloc cost not yet
+amortised (only 8 warm-up iterations in that validation run).
+
+---
+
+## What survives as usable evidence
+
+Only one thing is scientifically usable from attempt 1: **the battery power cap
+is real and severe** (30.8 W ceiling, 55 °C plateau, 0.53× throughput), and the
+`SwThermalSlowdown` flag can be asserted for power reasons at 55 °C. Both facts
+are used in the main report as a control case distinguishing power from thermal
+throttling. No throughput or thermal number from attempt 1 is used as a Task 0.F
+result.
+
+The authorised AC measurement is in `GPU_STABILITY_REPORT.md` and
+`sustain_attempt2_ac_*.csv`.

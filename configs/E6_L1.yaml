@@ -1,0 +1,11 @@
+# E6_L1 -- EfficientNetB0, ImageNet V1, fine-tune features[7:9] + head
+experiment:
+  id: E6
+  name: e6_efficientnet_b0_finetune_l1
+  family: efficientnet_b0
+  init: imagenet_v1
+  mode: finetune
+  level: L1
+  notes: >-
+    Fine-tuning level L1: features[7:9] + head. Stochastic depth p=0.0.
+    Two AdamW groups (backbone 1e-4, head 1e-3).

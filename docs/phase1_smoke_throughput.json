@@ -1,0 +1,33 @@
+{
+  "note": "Smoke runs use 2,000 train / 500 val images (1-2 epochs) and are NOT experimental results. Epoch>=2 is steady state; epoch 1 includes 8-47 s of worker-pool and CUDA warm-up. Projections are derived, not measured, and assume the full-dataset per-image cost matches the cached smoke subset.",
+  "runs": {
+    "E1_scratch_L0_20261117-211106_dfd3faac": {
+      "train_img_s": 522.6,
+      "val_img_s": 829.2,
+      "projected_epoch_min": 2.33,
+      "measured_train_secs_2000": 3.827,
+      "measured_val_secs_500": 0.603
+    },
+    "E3_frozen_L0_20261117-211226_cd030ca8": {
+      "train_img_s": 577.9,
+      "val_img_s": 710.2,
+      "projected_epoch_min": 2.14,
+      "measured_train_secs_2000": 3.461,
+      "measured_val_secs_500": 0.704
+    },
+    "E4_finetune_L1_20261117-211334_383a8d22": {
+      "train_img_s": 564.3,
+      "val_img_s": 770.4,
+      "projected_epoch_min": 2.18,
+      "measured_train_secs_2000": 3.544,
+      "measured_val_secs_500": 0.649
+    },
+    "E6_finetune_L3_20261117-211445_565270c4": {
+      "train_img_s": 325.3,
+      "val_img_s": 664.9,
+      "projected_epoch_min": 3.68,
+      "measured_train_secs_2000": 6.148,
+      "measured_val_secs_500": 0.752
+    }
+  }
+}

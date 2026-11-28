@@ -1,0 +1,11 @@
+# E2 -- MobileNetV2, random init, full training
+experiment:
+  id: E2
+  name: e2_mobilenet_v2_scratch
+  family: mobilenet_v2
+  init: scratch
+  mode: scratch
+  level: L0
+  notes: >-
+    Standard torchvision MobileNetV2 (width 1.0) trained from scratch.
+    BatchNorm in normal training mode. H1 classifier.

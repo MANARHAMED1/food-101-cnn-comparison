@@ -1,0 +1,2842 @@
+{
+  "timestamp": "2026-11-17T22:17:31",
+  "project_root": "D:\\projet_dl",
+  "interpreter": "D:\\projet_dl\\.venv\\Scripts\\python.exe",
+  "torch": "2.7.1+cu118",
+  "cuda_available": true,
+  "wall_seconds": 333.2,
+  "checks_total": 443,
+  "checks_failed": 0,
+  "ok": true,
+  "results": [
+    {
+      "section": "S0",
+      "check": "python is the project venv",
+      "ok": true,
+      "detail": "D:\\projet_dl\\.venv\\Scripts\\python.exe"
+    },
+    {
+      "section": "S0",
+      "check": "torch importable",
+      "ok": true,
+      "detail": "2.7.1+cu118"
+    },
+    {
+      "section": "S0",
+      "check": "torchvision importable",
+      "ok": true,
+      "detail": "0.22.1+cu118"
+    },
+    {
+      "section": "S0",
+      "check": "torch built against CUDA 11.8",
+      "ok": true,
+      "detail": "torch.version.cuda=11.8"
+    },
+    {
+      "section": "S0",
+      "check": "CUDA device visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S0",
+      "check": "target GPU is GTX 1650 class",
+      "ok": true,
+      "detail": "NVIDIA GeForce GTX 1650"
+    },
+    {
+      "section": "S0",
+      "check": "compute capability 7.5 (no Tensor Cores)",
+      "ok": true,
+      "detail": "7.5"
+    },
+    {
+      "section": "S0",
+      "check": "device memory ~4096 MiB",
+      "ok": true,
+      "detail": "4096 MiB"
+    },
+    {
+      "section": "S0",
+      "check": "driver is 512.78",
+      "ok": true,
+      "detail": "{\"name\": \"NVIDIA GeForce GTX 1650\", \"driver\": \"512.78\", \"memory_total_mib\": 4096.0, \"memory_used_mib\": 0.0, \"temperature_c\": 54.0, \"power_w\": 3.8}"
+    },
+    {
+      "section": "S0",
+      "check": "AC power (owner condition)",
+      "ok": true,
+      "detail": "{\"raw\": \"2\", \"on_ac\": true}"
+    },
+    {
+      "section": "S0",
+      "check": "cudnn.benchmark disabled for comparability",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S0",
+      "check": "GPU allocation works",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S1",
+      "check": "docs/splits.csv unmodified (matches Phase 0 constant)",
+      "ok": true,
+      "detail": "3897ff22099fe5ec2af5dbaa47263574f2119727cb19029c4dd4b0517b288fe2"
+    },
+    {
+      "section": "S1",
+      "check": "data/splits/splits.csv written and byte-identical to canonical",
+      "ok": true,
+      "detail": "3897ff22099fe5ec2af5dbaa47263574f2119727cb19029c4dd4b0517b288fe2"
+    },
+    {
+      "section": "S1",
+      "check": "working copy size matches canonical",
+      "ok": true,
+      "detail": "5213868 bytes"
+    },
+    {
+      "section": "S1",
+      "check": "split counts are {'train': 68175, 'val': 7575, 'test': 25250}",
+      "ok": true,
+      "detail": "{\"train\": 68175, \"val\": 7575, \"test\": 25250}"
+    },
+    {
+      "section": "S1",
+      "check": "total rows 101,000",
+      "ok": true,
+      "detail": "101000"
+    },
+    {
+      "section": "S1",
+      "check": "no duplicate relpaths",
+      "ok": true,
+      "detail": "0 duplicates"
+    },
+    {
+      "section": "S1",
+      "check": "train/val disjoint",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "section": "S1",
+      "check": "train/test disjoint",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "section": "S1",
+      "check": "val/test disjoint",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "section": "S1",
+      "check": "union covers all 101,000 rows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S1",
+      "check": "exactly 101 classes",
+      "ok": true,
+      "detail": "101"
+    },
+    {
+      "section": "S1",
+      "check": "class names unique",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S1",
+      "check": "labels are contiguous 0..100",
+      "ok": true,
+      "detail": "0..100"
+    },
+    {
+      "section": "S1",
+      "check": "all 101 classes present in train",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S1",
+      "check": "all 101 classes present in val",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S1",
+      "check": "all 101 classes present in test",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S1",
+      "check": "load_manifest returns 101,000 rows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S1",
+      "check": "load_manifest recovers class order",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S1",
+      "check": "load_manifest counts match",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S2",
+      "check": "classes.txt has 101 entries",
+      "ok": true,
+      "detail": "101"
+    },
+    {
+      "section": "S2",
+      "check": "manifest class order equals classes.txt order",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S2",
+      "check": "label == index in classes.txt for all rows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S2",
+      "check": "class field always equals label's class name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S2",
+      "check": "apple_pie maps to label 0",
+      "ok": true,
+      "detail": "{'relpath': 'images/apple_pie/1005649.jpg', 'class': 'apple_pie', 'label': 0, 'split': 'train'}"
+    },
+    {
+      "section": "S2",
+      "check": "waffles maps to label 100",
+      "ok": true,
+      "detail": "{'relpath': 'images/waffles/999047.jpg', 'class': 'waffles', 'label': 100, 'split': 'val'}"
+    },
+    {
+      "section": "S2",
+      "check": "grayscale file label correct: bread_pudding",
+      "ok": true,
+      "detail": "label=8"
+    },
+    {
+      "section": "S2",
+      "check": "grayscale file label correct: lasagna",
+      "ok": true,
+      "detail": "label=59"
+    },
+    {
+      "section": "S2",
+      "check": "grayscale file label correct: steak",
+      "ok": true,
+      "detail": "label=93"
+    },
+    {
+      "section": "S3",
+      "check": "train transform shape [3,128,128]",
+      "ok": true,
+      "detail": "(3, 128, 128)"
+    },
+    {
+      "section": "S3",
+      "check": "train transform dtype float32",
+      "ok": true,
+      "detail": "torch.float32"
+    },
+    {
+      "section": "S3",
+      "check": "train transform finite",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S3",
+      "check": "train transform within normalized bounds",
+      "ok": true,
+      "detail": "min=-1.861 max=2.152"
+    },
+    {
+      "section": "S3",
+      "check": "train transform reproducible under identical seed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S3",
+      "check": "train transform varies across calls (augmentation active)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S3",
+      "check": "eval transform shape [3,128,128]",
+      "ok": true,
+      "detail": "(3, 128, 128)"
+    },
+    {
+      "section": "S3",
+      "check": "eval transform deterministic",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S3",
+      "check": "eval Resize sets shorter side to 147",
+      "ok": true,
+      "detail": "(196, 147)"
+    },
+    {
+      "section": "S3",
+      "check": "eval CenterCrop produces 128x128",
+      "ok": true,
+      "detail": "(128, 128)"
+    },
+    {
+      "section": "S3",
+      "check": "train transform handles 2000x300",
+      "ok": true,
+      "detail": "(3, 128, 128)"
+    },
+    {
+      "section": "S3",
+      "check": "train transform handles 300x2000",
+      "ok": true,
+      "detail": "(3, 128, 128)"
+    },
+    {
+      "section": "S3",
+      "check": "train transform handles 150x150",
+      "ok": true,
+      "detail": "(3, 128, 128)"
+    },
+    {
+      "section": "S3",
+      "check": "normalize mean is ImageNet",
+      "ok": true,
+      "detail": "[0.485, 0.456, 0.406]"
+    },
+    {
+      "section": "S3",
+      "check": "normalize std is ImageNet",
+      "ok": true,
+      "detail": "[0.229, 0.224, 0.225]"
+    },
+    {
+      "section": "S4",
+      "check": "dataset length equals train rows",
+      "ok": true,
+      "detail": "68175 vs 68175"
+    },
+    {
+      "section": "S4",
+      "check": "first sample is a tensor",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S4",
+      "check": "first sample shape [3,128,128]",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S4",
+      "check": "label is a plain int in 0..100",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "section": "S4",
+      "check": "grayscale bread_pudding 1375816.jpg (mode L) -> 3 channels",
+      "ok": true,
+      "detail": "src mode=L out=(3, 128, 128)"
+    },
+    {
+      "section": "S4",
+      "check": "grayscale lasagna 3787908.jpg (mode L) -> 3 channels",
+      "ok": true,
+      "detail": "src mode=L out=(3, 128, 128)"
+    },
+    {
+      "section": "S4",
+      "check": "grayscale steak 1340977.jpg (mode L) -> 3 channels",
+      "ok": true,
+      "detail": "src mode=L out=(3, 128, 128)"
+    },
+    {
+      "section": "S4",
+      "check": "all 101 sampled classes decode (1 image each)",
+      "ok": true,
+      "detail": "0 failures, 0.7s (153 img/s single-thread)"
+    },
+    {
+      "section": "S5",
+      "check": "sample spans multiple classes (test self-check)",
+      "ok": true,
+      "detail": "89 classes in 200 rows"
+    },
+    {
+      "section": "S5",
+      "check": "batch count matches ceil(200/64)",
+      "ok": true,
+      "detail": "4 batches"
+    },
+    {
+      "section": "S5",
+      "check": "all full batches are [64,3,128,128]",
+      "ok": true,
+      "detail": "[(64, 3, 128, 128), (64, 3, 128, 128), (64, 3, 128, 128), (8, 3, 128, 128)]"
+    },
+    {
+      "section": "S5",
+      "check": "tail batch keeps drop_last=False (8 samples)",
+      "ok": true,
+      "detail": "(8, 3, 128, 128)"
+    },
+    {
+      "section": "S5",
+      "check": "labels are int64",
+      "ok": true,
+      "detail": "torch.int64"
+    },
+    {
+      "section": "S5",
+      "check": "labels within 0..100",
+      "ok": true,
+      "detail": "0..88"
+    },
+    {
+      "section": "S5",
+      "check": "total samples seen equals 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "section": "S5",
+      "check": "pin_memory enabled per config",
+      "ok": true,
+      "detail": "dtype=torch.float32"
+    },
+    {
+      "section": "S5",
+      "check": "shuffled order reproducible for same seed+epoch",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S5",
+      "check": "shuffled order changes across epochs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S6",
+      "check": "E1.yaml: parameter count",
+      "ok": true,
+      "detail": "1,199,173 (expected 1,199,173)"
+    },
+    {
+      "section": "S6",
+      "check": "E1.yaml: forward returns [2,101]",
+      "ok": true,
+      "detail": "(2, 101)"
+    },
+    {
+      "section": "S6",
+      "check": "E1.yaml: logits are finite",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S6",
+      "check": "E1.yaml: output is logits, not softmax",
+      "ok": true,
+      "detail": "min=-0.288 max=0.282"
+    },
+    {
+      "section": "S6",
+      "check": "E1.yaml: E1 head is Linear(256,101)",
+      "ok": true,
+      "detail": "256->101"
+    },
+    {
+      "section": "S6",
+      "check": "E1.yaml: dropout p=0.2",
+      "ok": true,
+      "detail": "0.2"
+    },
+    {
+      "section": "S6",
+      "check": "E2.yaml: parameter count",
+      "ok": true,
+      "detail": "2,353,253 (expected 2,353,253)"
+    },
+    {
+      "section": "S6",
+      "check": "E2.yaml: forward returns [2,101]",
+      "ok": true,
+      "detail": "(2, 101)"
+    },
+    {
+      "section": "S6",
+      "check": "E2.yaml: logits are finite",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S6",
+      "check": "E2.yaml: output is logits, not softmax",
+      "ok": true,
+      "detail": "min=-0.028 max=0.028"
+    },
+    {
+      "section": "S6",
+      "check": "E2.yaml: head H1 = Dropout(0.2)+Linear(1280,101)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S6",
+      "check": "E2.yaml: dropout p=0.2",
+      "ok": true,
+      "detail": "0.2"
+    },
+    {
+      "section": "S6",
+      "check": "E2.yaml: backbone module count",
+      "ok": true,
+      "detail": "len(features)=19"
+    },
+    {
+      "section": "S6",
+      "check": "E3.yaml: parameter count",
+      "ok": true,
+      "detail": "2,353,253 (expected 2,353,253)"
+    },
+    {
+      "section": "S6",
+      "check": "E3.yaml: forward returns [2,101]",
+      "ok": true,
+      "detail": "(2, 101)"
+    },
+    {
+      "section": "S6",
+      "check": "E3.yaml: logits are finite",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S6",
+      "check": "E3.yaml: output is logits, not softmax",
+      "ok": true,
+      "detail": "min=-0.471 max=0.394"
+    },
+    {
+      "section": "S6",
+      "check": "E3.yaml: head H1 = Dropout(0.2)+Linear(1280,101)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S6",
+      "check": "E3.yaml: dropout p=0.2",
+      "ok": true,
+      "detail": "0.2"
+    },
+    {
+      "section": "S6",
+      "check": "E3.yaml: backbone module count",
+      "ok": true,
+      "detail": "len(features)=19"
+    },
+    {
+      "section": "S6",
+      "check": "E4_L1.yaml: parameter count",
+      "ok": true,
+      "detail": "2,353,253 (expected 2,353,253)"
+    },
+    {
+      "section": "S6",
+      "check": "E4_L1.yaml: forward returns [2,101]",
+      "ok": true,
+      "detail": "(2, 101)"
+    },
+    {
+      "section": "S6",
+      "check": "E4_L1.yaml: logits are finite",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S6",
+      "check": "E4_L1.yaml: output is logits, not softmax",
+      "ok": true,
+      "detail": "min=-0.571 max=0.419"
+    },
+    {
+      "section": "S6",
+      "check": "E4_L1.yaml: head H1 = Dropout(0.2)+Linear(1280,101)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S6",
+      "check": "E4_L1.yaml: dropout p=0.2",
+      "ok": true,
+      "detail": "0.2"
+    },
+    {
+      "section": "S6",
+      "check": "E4_L1.yaml: backbone module count",
+      "ok": true,
+      "detail": "len(features)=19"
+    },
+    {
+      "section": "S6",
+      "check": "E4_L2.yaml: parameter count",
+      "ok": true,
+      "detail": "2,353,253 (expected 2,353,253)"
+    },
+    {
+      "section": "S6",
+      "check": "E4_L2.yaml: forward returns [2,101]",
+      "ok": true,
+      "detail": "(2, 101)"
+    },
+    {
+      "section": "S6",
+      "check": "E4_L2.yaml: logits are finite",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S6",
+      "check": "E4_L2.yaml: output is logits, not softmax",
+      "ok": true,
+      "detail": "min=-0.418 max=0.648"
+    },
+    {
+      "section": "S6",
+      "check": "E4_L2.yaml: head H1 = Dropout(0.2)+Linear(1280,101)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S6",
+      "check": "E4_L2.yaml: dropout p=0.2",
+      "ok": true,
+      "detail": "0.2"
+    },
+    {
+      "section": "S6",
+      "check": "E4_L2.yaml: backbone module count",
+      "ok": true,
+      "detail": "len(features)=19"
+    },
+    {
+      "section": "S6",
+      "check": "E4_L3.yaml: parameter count",
+      "ok": true,
+      "detail": "2,353,253 (expected 2,353,253)"
+    },
+    {
+      "section": "S6",
+      "check": "E4_L3.yaml: forward returns [2,101]",
+      "ok": true,
+      "detail": "(2, 101)"
+    },
+    {
+      "section": "S6",
+      "check": "E4_L3.yaml: logits are finite",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S6",
+      "check": "E4_L3.yaml: output is logits, not softmax",
+      "ok": true,
+      "detail": "min=-0.470 max=0.416"
+    },
+    {
+      "section": "S6",
+      "check": "E4_L3.yaml: head H1 = Dropout(0.2)+Linear(1280,101)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S6",
+      "check": "E4_L3.yaml: dropout p=0.2",
+      "ok": true,
+      "detail": "0.2"
+    },
+    {
+      "section": "S6",
+      "check": "E4_L3.yaml: backbone module count",
+      "ok": true,
+      "detail": "len(features)=19"
+    },
+    {
+      "section": "S6",
+      "check": "E5.yaml: parameter count",
+      "ok": true,
+      "detail": "4,136,929 (expected 4,136,929)"
+    },
+    {
+      "section": "S6",
+      "check": "E5.yaml: forward returns [2,101]",
+      "ok": true,
+      "detail": "(2, 101)"
+    },
+    {
+      "section": "S6",
+      "check": "E5.yaml: logits are finite",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S6",
+      "check": "E5.yaml: output is logits, not softmax",
+      "ok": true,
+      "detail": "min=-0.202 max=0.363"
+    },
+    {
+      "section": "S6",
+      "check": "E5.yaml: head H1 = Dropout(0.2)+Linear(1280,101)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S6",
+      "check": "E5.yaml: dropout p=0.2",
+      "ok": true,
+      "detail": "0.2"
+    },
+    {
+      "section": "S6",
+      "check": "E5.yaml: backbone module count",
+      "ok": true,
+      "detail": "len(features)=9"
+    },
+    {
+      "section": "S6",
+      "check": "E5.yaml: stochastic depth present and p=0.0",
+      "ok": true,
+      "detail": "16 modules, p=[0.0]"
+    },
+    {
+      "section": "S6",
+      "check": "E6_L1.yaml: parameter count",
+      "ok": true,
+      "detail": "4,136,929 (expected 4,136,929)"
+    },
+    {
+      "section": "S6",
+      "check": "E6_L1.yaml: forward returns [2,101]",
+      "ok": true,
+      "detail": "(2, 101)"
+    },
+    {
+      "section": "S6",
+      "check": "E6_L1.yaml: logits are finite",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S6",
+      "check": "E6_L1.yaml: output is logits, not softmax",
+      "ok": true,
+      "detail": "min=-0.297 max=0.271"
+    },
+    {
+      "section": "S6",
+      "check": "E6_L1.yaml: head H1 = Dropout(0.2)+Linear(1280,101)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S6",
+      "check": "E6_L1.yaml: dropout p=0.2",
+      "ok": true,
+      "detail": "0.2"
+    },
+    {
+      "section": "S6",
+      "check": "E6_L1.yaml: backbone module count",
+      "ok": true,
+      "detail": "len(features)=9"
+    },
+    {
+      "section": "S6",
+      "check": "E6_L1.yaml: stochastic depth present and p=0.0",
+      "ok": true,
+      "detail": "16 modules, p=[0.0]"
+    },
+    {
+      "section": "S6",
+      "check": "E6_L2.yaml: parameter count",
+      "ok": true,
+      "detail": "4,136,929 (expected 4,136,929)"
+    },
+    {
+      "section": "S6",
+      "check": "E6_L2.yaml: forward returns [2,101]",
+      "ok": true,
+      "detail": "(2, 101)"
+    },
+    {
+      "section": "S6",
+      "check": "E6_L2.yaml: logits are finite",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S6",
+      "check": "E6_L2.yaml: output is logits, not softmax",
+      "ok": true,
+      "detail": "min=-0.314 max=0.313"
+    },
+    {
+      "section": "S6",
+      "check": "E6_L2.yaml: head H1 = Dropout(0.2)+Linear(1280,101)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S6",
+      "check": "E6_L2.yaml: dropout p=0.2",
+      "ok": true,
+      "detail": "0.2"
+    },
+    {
+      "section": "S6",
+      "check": "E6_L2.yaml: backbone module count",
+      "ok": true,
+      "detail": "len(features)=9"
+    },
+    {
+      "section": "S6",
+      "check": "E6_L2.yaml: stochastic depth present and p=0.0",
+      "ok": true,
+      "detail": "16 modules, p=[0.0]"
+    },
+    {
+      "section": "S6",
+      "check": "E6_L3.yaml: parameter count",
+      "ok": true,
+      "detail": "4,136,929 (expected 4,136,929)"
+    },
+    {
+      "section": "S6",
+      "check": "E6_L3.yaml: forward returns [2,101]",
+      "ok": true,
+      "detail": "(2, 101)"
+    },
+    {
+      "section": "S6",
+      "check": "E6_L3.yaml: logits are finite",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S6",
+      "check": "E6_L3.yaml: output is logits, not softmax",
+      "ok": true,
+      "detail": "min=-0.291 max=0.330"
+    },
+    {
+      "section": "S6",
+      "check": "E6_L3.yaml: head H1 = Dropout(0.2)+Linear(1280,101)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S6",
+      "check": "E6_L3.yaml: dropout p=0.2",
+      "ok": true,
+      "detail": "0.2"
+    },
+    {
+      "section": "S6",
+      "check": "E6_L3.yaml: backbone module count",
+      "ok": true,
+      "detail": "len(features)=9"
+    },
+    {
+      "section": "S6",
+      "check": "E6_L3.yaml: stochastic depth present and p=0.0",
+      "ok": true,
+      "detail": "16 modules, p=[0.0]"
+    },
+    {
+      "section": "S7",
+      "check": "E1.yaml: scratch run records no weights",
+      "ok": true,
+      "detail": "random init"
+    },
+    {
+      "section": "S7",
+      "check": "E2.yaml: scratch run records no weights",
+      "ok": true,
+      "detail": "random init"
+    },
+    {
+      "section": "S7",
+      "check": "E3.yaml: enum is explicit IMAGENET1K_V1",
+      "ok": true,
+      "detail": "MobileNet_V2_Weights.IMAGENET1K_V1"
+    },
+    {
+      "section": "S7",
+      "check": "E3.yaml: weights file present on disk",
+      "ok": true,
+      "detail": "C:\\Users\\CE\\.cache\\torch\\hub\\checkpoints\\mobilenet_v2-b0353104.pth"
+    },
+    {
+      "section": "S7",
+      "check": "E3.yaml: weights file hashed (sha256)",
+      "ok": true,
+      "detail": "b03531047ffacf1e2488318dcd2aba1126cde36e3bfe1aa5cb07700aeeee9889  size=14212972 B"
+    },
+    {
+      "section": "S7",
+      "check": "E4_L1.yaml: enum is explicit IMAGENET1K_V1",
+      "ok": true,
+      "detail": "MobileNet_V2_Weights.IMAGENET1K_V1"
+    },
+    {
+      "section": "S7",
+      "check": "E4_L1.yaml: weights file present on disk",
+      "ok": true,
+      "detail": "C:\\Users\\CE\\.cache\\torch\\hub\\checkpoints\\mobilenet_v2-b0353104.pth"
+    },
+    {
+      "section": "S7",
+      "check": "E4_L1.yaml: weights file hashed (sha256)",
+      "ok": true,
+      "detail": "b03531047ffacf1e2488318dcd2aba1126cde36e3bfe1aa5cb07700aeeee9889  size=14212972 B"
+    },
+    {
+      "section": "S7",
+      "check": "E4_L2.yaml: enum is explicit IMAGENET1K_V1",
+      "ok": true,
+      "detail": "MobileNet_V2_Weights.IMAGENET1K_V1"
+    },
+    {
+      "section": "S7",
+      "check": "E4_L2.yaml: weights file present on disk",
+      "ok": true,
+      "detail": "C:\\Users\\CE\\.cache\\torch\\hub\\checkpoints\\mobilenet_v2-b0353104.pth"
+    },
+    {
+      "section": "S7",
+      "check": "E4_L2.yaml: weights file hashed (sha256)",
+      "ok": true,
+      "detail": "b03531047ffacf1e2488318dcd2aba1126cde36e3bfe1aa5cb07700aeeee9889  size=14212972 B"
+    },
+    {
+      "section": "S7",
+      "check": "E4_L3.yaml: enum is explicit IMAGENET1K_V1",
+      "ok": true,
+      "detail": "MobileNet_V2_Weights.IMAGENET1K_V1"
+    },
+    {
+      "section": "S7",
+      "check": "E4_L3.yaml: weights file present on disk",
+      "ok": true,
+      "detail": "C:\\Users\\CE\\.cache\\torch\\hub\\checkpoints\\mobilenet_v2-b0353104.pth"
+    },
+    {
+      "section": "S7",
+      "check": "E4_L3.yaml: weights file hashed (sha256)",
+      "ok": true,
+      "detail": "b03531047ffacf1e2488318dcd2aba1126cde36e3bfe1aa5cb07700aeeee9889  size=14212972 B"
+    },
+    {
+      "section": "S7",
+      "check": "E5.yaml: enum is explicit IMAGENET1K_V1",
+      "ok": true,
+      "detail": "EfficientNet_B0_Weights.IMAGENET1K_V1"
+    },
+    {
+      "section": "S7",
+      "check": "E5.yaml: weights file present on disk",
+      "ok": true,
+      "detail": "C:\\Users\\CE\\.cache\\torch\\hub\\checkpoints\\efficientnet_b0_rwightman-7f5810bc.pth"
+    },
+    {
+      "section": "S7",
+      "check": "E5.yaml: weights file hashed (sha256)",
+      "ok": true,
+      "detail": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934  size=21444401 B"
+    },
+    {
+      "section": "S7",
+      "check": "E6_L1.yaml: enum is explicit IMAGENET1K_V1",
+      "ok": true,
+      "detail": "EfficientNet_B0_Weights.IMAGENET1K_V1"
+    },
+    {
+      "section": "S7",
+      "check": "E6_L1.yaml: weights file present on disk",
+      "ok": true,
+      "detail": "C:\\Users\\CE\\.cache\\torch\\hub\\checkpoints\\efficientnet_b0_rwightman-7f5810bc.pth"
+    },
+    {
+      "section": "S7",
+      "check": "E6_L1.yaml: weights file hashed (sha256)",
+      "ok": true,
+      "detail": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934  size=21444401 B"
+    },
+    {
+      "section": "S7",
+      "check": "E6_L2.yaml: enum is explicit IMAGENET1K_V1",
+      "ok": true,
+      "detail": "EfficientNet_B0_Weights.IMAGENET1K_V1"
+    },
+    {
+      "section": "S7",
+      "check": "E6_L2.yaml: weights file present on disk",
+      "ok": true,
+      "detail": "C:\\Users\\CE\\.cache\\torch\\hub\\checkpoints\\efficientnet_b0_rwightman-7f5810bc.pth"
+    },
+    {
+      "section": "S7",
+      "check": "E6_L2.yaml: weights file hashed (sha256)",
+      "ok": true,
+      "detail": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934  size=21444401 B"
+    },
+    {
+      "section": "S7",
+      "check": "E6_L3.yaml: enum is explicit IMAGENET1K_V1",
+      "ok": true,
+      "detail": "EfficientNet_B0_Weights.IMAGENET1K_V1"
+    },
+    {
+      "section": "S7",
+      "check": "E6_L3.yaml: weights file present on disk",
+      "ok": true,
+      "detail": "C:\\Users\\CE\\.cache\\torch\\hub\\checkpoints\\efficientnet_b0_rwightman-7f5810bc.pth"
+    },
+    {
+      "section": "S7",
+      "check": "E6_L3.yaml: weights file hashed (sha256)",
+      "ok": true,
+      "detail": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934  size=21444401 B"
+    },
+    {
+      "section": "S7",
+      "check": "mobilenet_v2 enum is IMAGENET1K_V1",
+      "ok": true,
+      "detail": "MobileNet_V2_Weights.IMAGENET1K_V1"
+    },
+    {
+      "section": "S7",
+      "check": "efficientnet_b0 enum is IMAGENET1K_V1",
+      "ok": true,
+      "detail": "EfficientNet_B0_Weights.IMAGENET1K_V1"
+    },
+    {
+      "section": "S8",
+      "check": "E1.yaml: total/trainable/frozen sum consistent",
+      "ok": true,
+      "detail": "total=1,199,173 trainable=1,199,173 frozen=0"
+    },
+    {
+      "section": "S8",
+      "check": "E1.yaml: scratch -> everything trainable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S8",
+      "check": "E1.yaml: no frozen parameters",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S8",
+      "check": "E2.yaml: total/trainable/frozen sum consistent",
+      "ok": true,
+      "detail": "total=2,353,253 trainable=2,353,253 frozen=0"
+    },
+    {
+      "section": "S8",
+      "check": "E2.yaml: scratch -> everything trainable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S8",
+      "check": "E2.yaml: no frozen parameters",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S8",
+      "check": "E3.yaml: total/trainable/frozen sum consistent",
+      "ok": true,
+      "detail": "total=2,353,253 trainable=129,381 frozen=2,223,872"
+    },
+    {
+      "section": "S8",
+      "check": "E3.yaml: backbone fully frozen",
+      "ok": true,
+      "detail": "backbone 2,223,872 params, 0 trainable"
+    },
+    {
+      "section": "S8",
+      "check": "E3.yaml: head fully trainable and only head trainable",
+      "ok": true,
+      "detail": "head trainable=129,381"
+    },
+    {
+      "section": "S8",
+      "check": "E4_L1.yaml: total/trainable/frozen sum consistent",
+      "ok": true,
+      "detail": "total=2,353,253 trainable=1,015,461 frozen=1,337,792"
+    },
+    {
+      "section": "S8",
+      "check": "E4_L1.yaml: backbone trainable == features[17:19]",
+      "ok": true,
+      "detail": "886,080 vs 886,080"
+    },
+    {
+      "section": "S8",
+      "check": "E4_L1.yaml: head fully trainable",
+      "ok": true,
+      "detail": "129,381"
+    },
+    {
+      "section": "S8",
+      "check": "E4_L1.yaml: trainable == backbone slice + head",
+      "ok": true,
+      "detail": "1,015,461"
+    },
+    {
+      "section": "S8",
+      "check": "E4_L1.yaml: every param inside slice is trainable",
+      "ok": true,
+      "detail": "12 tensors"
+    },
+    {
+      "section": "S8",
+      "check": "E4_L1.yaml: every param outside slice is frozen",
+      "ok": true,
+      "detail": "144 tensors"
+    },
+    {
+      "section": "S8",
+      "check": "E4_L2.yaml: total/trainable/frozen sum consistent",
+      "ok": true,
+      "detail": "total=2,353,253 trainable=1,810,725 frozen=542,528"
+    },
+    {
+      "section": "S8",
+      "check": "E4_L2.yaml: backbone trainable == features[14:19]",
+      "ok": true,
+      "detail": "1,681,344 vs 1,681,344"
+    },
+    {
+      "section": "S8",
+      "check": "E4_L2.yaml: head fully trainable",
+      "ok": true,
+      "detail": "129,381"
+    },
+    {
+      "section": "S8",
+      "check": "E4_L2.yaml: trainable == backbone slice + head",
+      "ok": true,
+      "detail": "1,810,725"
+    },
+    {
+      "section": "S8",
+      "check": "E4_L2.yaml: every param inside slice is trainable",
+      "ok": true,
+      "detail": "39 tensors"
+    },
+    {
+      "section": "S8",
+      "check": "E4_L2.yaml: every param outside slice is frozen",
+      "ok": true,
+      "detail": "117 tensors"
+    },
+    {
+      "section": "S8",
+      "check": "E4_L3.yaml: total/trainable/frozen sum consistent",
+      "ok": true,
+      "detail": "total=2,353,253 trainable=2,353,253 frozen=0"
+    },
+    {
+      "section": "S8",
+      "check": "E4_L3.yaml: backbone trainable == features[0:19]",
+      "ok": true,
+      "detail": "2,223,872 vs 2,223,872"
+    },
+    {
+      "section": "S8",
+      "check": "E4_L3.yaml: head fully trainable",
+      "ok": true,
+      "detail": "129,381"
+    },
+    {
+      "section": "S8",
+      "check": "E4_L3.yaml: trainable == backbone slice + head",
+      "ok": true,
+      "detail": "2,353,253"
+    },
+    {
+      "section": "S8",
+      "check": "E4_L3.yaml: every param inside slice is trainable",
+      "ok": true,
+      "detail": "156 tensors"
+    },
+    {
+      "section": "S8",
+      "check": "E4_L3.yaml: every param outside slice is frozen",
+      "ok": true,
+      "detail": "0 tensors"
+    },
+    {
+      "section": "S8",
+      "check": "E5.yaml: total/trainable/frozen sum consistent",
+      "ok": true,
+      "detail": "total=4,136,929 trainable=129,381 frozen=4,007,548"
+    },
+    {
+      "section": "S8",
+      "check": "E5.yaml: backbone fully frozen",
+      "ok": true,
+      "detail": "backbone 4,007,548 params, 0 trainable"
+    },
+    {
+      "section": "S8",
+      "check": "E5.yaml: head fully trainable and only head trainable",
+      "ok": true,
+      "detail": "head trainable=129,381"
+    },
+    {
+      "section": "S8",
+      "check": "E6_L1.yaml: total/trainable/frozen sum consistent",
+      "ok": true,
+      "detail": "total=4,136,929 trainable=1,258,773 frozen=2,878,156"
+    },
+    {
+      "section": "S8",
+      "check": "E6_L1.yaml: backbone trainable == features[7:9]",
+      "ok": true,
+      "detail": "1,129,392 vs 1,129,392"
+    },
+    {
+      "section": "S8",
+      "check": "E6_L1.yaml: head fully trainable",
+      "ok": true,
+      "detail": "129,381"
+    },
+    {
+      "section": "S8",
+      "check": "E6_L1.yaml: trainable == backbone slice + head",
+      "ok": true,
+      "detail": "1,258,773"
+    },
+    {
+      "section": "S8",
+      "check": "E6_L1.yaml: every param inside slice is trainable",
+      "ok": true,
+      "detail": "16 tensors"
+    },
+    {
+      "section": "S8",
+      "check": "E6_L1.yaml: every param outside slice is frozen",
+      "ok": true,
+      "detail": "195 tensors"
+    },
+    {
+      "section": "S8",
+      "check": "E6_L2.yaml: total/trainable/frozen sum consistent",
+      "ok": true,
+      "detail": "total=4,136,929 trainable=3,285,121 frozen=851,808"
+    },
+    {
+      "section": "S8",
+      "check": "E6_L2.yaml: backbone trainable == features[6:9]",
+      "ok": true,
+      "detail": "3,155,740 vs 3,155,740"
+    },
+    {
+      "section": "S8",
+      "check": "E6_L2.yaml: head fully trainable",
+      "ok": true,
+      "detail": "129,381"
+    },
+    {
+      "section": "S8",
+      "check": "E6_L2.yaml: trainable == backbone slice + head",
+      "ok": true,
+      "detail": "3,285,121"
+    },
+    {
+      "section": "S8",
+      "check": "E6_L2.yaml: every param inside slice is trainable",
+      "ok": true,
+      "detail": "68 tensors"
+    },
+    {
+      "section": "S8",
+      "check": "E6_L2.yaml: every param outside slice is frozen",
+      "ok": true,
+      "detail": "143 tensors"
+    },
+    {
+      "section": "S8",
+      "check": "E6_L3.yaml: total/trainable/frozen sum consistent",
+      "ok": true,
+      "detail": "total=4,136,929 trainable=4,136,929 frozen=0"
+    },
+    {
+      "section": "S8",
+      "check": "E6_L3.yaml: backbone trainable == features[0:9]",
+      "ok": true,
+      "detail": "4,007,548 vs 4,007,548"
+    },
+    {
+      "section": "S8",
+      "check": "E6_L3.yaml: head fully trainable",
+      "ok": true,
+      "detail": "129,381"
+    },
+    {
+      "section": "S8",
+      "check": "E6_L3.yaml: trainable == backbone slice + head",
+      "ok": true,
+      "detail": "4,136,929"
+    },
+    {
+      "section": "S8",
+      "check": "E6_L3.yaml: every param inside slice is trainable",
+      "ok": true,
+      "detail": "211 tensors"
+    },
+    {
+      "section": "S8",
+      "check": "E6_L3.yaml: every param outside slice is frozen",
+      "ok": true,
+      "detail": "0 tensors"
+    },
+    {
+      "section": "S9",
+      "check": "E1.yaml: scratch keeps BN in training mode",
+      "ok": true,
+      "detail": "8/8"
+    },
+    {
+      "section": "S9",
+      "check": "E1.yaml: eval() puts all BN in eval",
+      "ok": true,
+      "detail": "0/8"
+    },
+    {
+      "section": "S9",
+      "check": "E2.yaml: scratch keeps BN in training mode",
+      "ok": true,
+      "detail": "52/52"
+    },
+    {
+      "section": "S9",
+      "check": "E2.yaml: eval() puts all BN in eval",
+      "ok": true,
+      "detail": "0/52"
+    },
+    {
+      "section": "S9",
+      "check": "E3.yaml: after set_train_mode all BN modules in eval",
+      "ok": true,
+      "detail": "0/52 in training mode"
+    },
+    {
+      "section": "S9",
+      "check": "E3.yaml: model is in train mode overall",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S9",
+      "check": "E3.yaml: eval() puts all BN in eval",
+      "ok": true,
+      "detail": "0/52"
+    },
+    {
+      "section": "S9",
+      "check": "E4_L1.yaml: after set_train_mode all BN modules in eval",
+      "ok": true,
+      "detail": "0/52 in training mode"
+    },
+    {
+      "section": "S9",
+      "check": "E4_L1.yaml: model is in train mode overall",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S9",
+      "check": "E4_L1.yaml: eval() puts all BN in eval",
+      "ok": true,
+      "detail": "0/52"
+    },
+    {
+      "section": "S9",
+      "check": "E4_L2.yaml: after set_train_mode all BN modules in eval",
+      "ok": true,
+      "detail": "0/52 in training mode"
+    },
+    {
+      "section": "S9",
+      "check": "E4_L2.yaml: model is in train mode overall",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S9",
+      "check": "E4_L2.yaml: eval() puts all BN in eval",
+      "ok": true,
+      "detail": "0/52"
+    },
+    {
+      "section": "S9",
+      "check": "E4_L3.yaml: after set_train_mode all BN modules in eval",
+      "ok": true,
+      "detail": "0/52 in training mode"
+    },
+    {
+      "section": "S9",
+      "check": "E4_L3.yaml: model is in train mode overall",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S9",
+      "check": "E4_L3.yaml: eval() puts all BN in eval",
+      "ok": true,
+      "detail": "0/52"
+    },
+    {
+      "section": "S9",
+      "check": "E5.yaml: after set_train_mode all BN modules in eval",
+      "ok": true,
+      "detail": "0/49 in training mode"
+    },
+    {
+      "section": "S9",
+      "check": "E5.yaml: model is in train mode overall",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S9",
+      "check": "E5.yaml: eval() puts all BN in eval",
+      "ok": true,
+      "detail": "0/49"
+    },
+    {
+      "section": "S9",
+      "check": "E6_L1.yaml: after set_train_mode all BN modules in eval",
+      "ok": true,
+      "detail": "0/49 in training mode"
+    },
+    {
+      "section": "S9",
+      "check": "E6_L1.yaml: model is in train mode overall",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S9",
+      "check": "E6_L1.yaml: eval() puts all BN in eval",
+      "ok": true,
+      "detail": "0/49"
+    },
+    {
+      "section": "S9",
+      "check": "E6_L2.yaml: after set_train_mode all BN modules in eval",
+      "ok": true,
+      "detail": "0/49 in training mode"
+    },
+    {
+      "section": "S9",
+      "check": "E6_L2.yaml: model is in train mode overall",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S9",
+      "check": "E6_L2.yaml: eval() puts all BN in eval",
+      "ok": true,
+      "detail": "0/49"
+    },
+    {
+      "section": "S9",
+      "check": "E6_L3.yaml: after set_train_mode all BN modules in eval",
+      "ok": true,
+      "detail": "0/49 in training mode"
+    },
+    {
+      "section": "S9",
+      "check": "E6_L3.yaml: model is in train mode overall",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S9",
+      "check": "E6_L3.yaml: eval() puts all BN in eval",
+      "ok": true,
+      "detail": "0/49"
+    },
+    {
+      "section": "S10",
+      "check": "E1.yaml: optimizer is AdamW",
+      "ok": true,
+      "detail": "AdamW"
+    },
+    {
+      "section": "S10",
+      "check": "E1.yaml: every trainable parameter is covered exactly once",
+      "ok": true,
+      "detail": "covered=1,199,173 trainable=1,199,173"
+    },
+    {
+      "section": "S10",
+      "check": "E1.yaml: weight decay 1e-4",
+      "ok": true,
+      "detail": "[0.0001]"
+    },
+    {
+      "section": "S10",
+      "check": "E1.yaml: single group at lr 1e-3",
+      "ok": true,
+      "detail": "[{\"name\": \"all\", \"lr\": 0.001}]"
+    },
+    {
+      "section": "S10",
+      "check": "E2.yaml: optimizer is AdamW",
+      "ok": true,
+      "detail": "AdamW"
+    },
+    {
+      "section": "S10",
+      "check": "E2.yaml: every trainable parameter is covered exactly once",
+      "ok": true,
+      "detail": "covered=2,353,253 trainable=2,353,253"
+    },
+    {
+      "section": "S10",
+      "check": "E2.yaml: weight decay 1e-4",
+      "ok": true,
+      "detail": "[0.0001]"
+    },
+    {
+      "section": "S10",
+      "check": "E2.yaml: single group at lr 1e-3",
+      "ok": true,
+      "detail": "[{\"name\": \"all\", \"lr\": 0.001}]"
+    },
+    {
+      "section": "S10",
+      "check": "E3.yaml: optimizer is AdamW",
+      "ok": true,
+      "detail": "AdamW"
+    },
+    {
+      "section": "S10",
+      "check": "E3.yaml: every trainable parameter is covered exactly once",
+      "ok": true,
+      "detail": "covered=129,381 trainable=129,381"
+    },
+    {
+      "section": "S10",
+      "check": "E3.yaml: weight decay 1e-4",
+      "ok": true,
+      "detail": "[0.0001]"
+    },
+    {
+      "section": "S10",
+      "check": "E3.yaml: single group at lr 1e-3",
+      "ok": true,
+      "detail": "[{\"name\": \"all\", \"lr\": 0.001}]"
+    },
+    {
+      "section": "S10",
+      "check": "E4_L1.yaml: optimizer is AdamW",
+      "ok": true,
+      "detail": "AdamW"
+    },
+    {
+      "section": "S10",
+      "check": "E4_L1.yaml: every trainable parameter is covered exactly once",
+      "ok": true,
+      "detail": "covered=1,015,461 trainable=1,015,461"
+    },
+    {
+      "section": "S10",
+      "check": "E4_L1.yaml: weight decay 1e-4",
+      "ok": true,
+      "detail": "[0.0001, 0.0001]"
+    },
+    {
+      "section": "S10",
+      "check": "E4_L1.yaml: two parameter groups",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "section": "S10",
+      "check": "E4_L1.yaml: backbone lr 1e-4, head lr 1e-3",
+      "ok": true,
+      "detail": "{\"backbone\": 0.0001, \"head\": 0.001}"
+    },
+    {
+      "section": "S10",
+      "check": "E4_L2.yaml: optimizer is AdamW",
+      "ok": true,
+      "detail": "AdamW"
+    },
+    {
+      "section": "S10",
+      "check": "E4_L2.yaml: every trainable parameter is covered exactly once",
+      "ok": true,
+      "detail": "covered=1,810,725 trainable=1,810,725"
+    },
+    {
+      "section": "S10",
+      "check": "E4_L2.yaml: weight decay 1e-4",
+      "ok": true,
+      "detail": "[0.0001, 0.0001]"
+    },
+    {
+      "section": "S10",
+      "check": "E4_L2.yaml: two parameter groups",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "section": "S10",
+      "check": "E4_L2.yaml: backbone lr 1e-4, head lr 1e-3",
+      "ok": true,
+      "detail": "{\"backbone\": 0.0001, \"head\": 0.001}"
+    },
+    {
+      "section": "S10",
+      "check": "E4_L3.yaml: optimizer is AdamW",
+      "ok": true,
+      "detail": "AdamW"
+    },
+    {
+      "section": "S10",
+      "check": "E4_L3.yaml: every trainable parameter is covered exactly once",
+      "ok": true,
+      "detail": "covered=2,353,253 trainable=2,353,253"
+    },
+    {
+      "section": "S10",
+      "check": "E4_L3.yaml: weight decay 1e-4",
+      "ok": true,
+      "detail": "[0.0001, 0.0001]"
+    },
+    {
+      "section": "S10",
+      "check": "E4_L3.yaml: two parameter groups",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "section": "S10",
+      "check": "E4_L3.yaml: backbone lr 1e-4, head lr 1e-3",
+      "ok": true,
+      "detail": "{\"backbone\": 0.0001, \"head\": 0.001}"
+    },
+    {
+      "section": "S10",
+      "check": "E5.yaml: optimizer is AdamW",
+      "ok": true,
+      "detail": "AdamW"
+    },
+    {
+      "section": "S10",
+      "check": "E5.yaml: every trainable parameter is covered exactly once",
+      "ok": true,
+      "detail": "covered=129,381 trainable=129,381"
+    },
+    {
+      "section": "S10",
+      "check": "E5.yaml: weight decay 1e-4",
+      "ok": true,
+      "detail": "[0.0001]"
+    },
+    {
+      "section": "S10",
+      "check": "E5.yaml: single group at lr 1e-3",
+      "ok": true,
+      "detail": "[{\"name\": \"all\", \"lr\": 0.001}]"
+    },
+    {
+      "section": "S10",
+      "check": "E6_L1.yaml: optimizer is AdamW",
+      "ok": true,
+      "detail": "AdamW"
+    },
+    {
+      "section": "S10",
+      "check": "E6_L1.yaml: every trainable parameter is covered exactly once",
+      "ok": true,
+      "detail": "covered=1,258,773 trainable=1,258,773"
+    },
+    {
+      "section": "S10",
+      "check": "E6_L1.yaml: weight decay 1e-4",
+      "ok": true,
+      "detail": "[0.0001, 0.0001]"
+    },
+    {
+      "section": "S10",
+      "check": "E6_L1.yaml: two parameter groups",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "section": "S10",
+      "check": "E6_L1.yaml: backbone lr 1e-4, head lr 1e-3",
+      "ok": true,
+      "detail": "{\"backbone\": 0.0001, \"head\": 0.001}"
+    },
+    {
+      "section": "S10",
+      "check": "E6_L2.yaml: optimizer is AdamW",
+      "ok": true,
+      "detail": "AdamW"
+    },
+    {
+      "section": "S10",
+      "check": "E6_L2.yaml: every trainable parameter is covered exactly once",
+      "ok": true,
+      "detail": "covered=3,285,121 trainable=3,285,121"
+    },
+    {
+      "section": "S10",
+      "check": "E6_L2.yaml: weight decay 1e-4",
+      "ok": true,
+      "detail": "[0.0001, 0.0001]"
+    },
+    {
+      "section": "S10",
+      "check": "E6_L2.yaml: two parameter groups",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "section": "S10",
+      "check": "E6_L2.yaml: backbone lr 1e-4, head lr 1e-3",
+      "ok": true,
+      "detail": "{\"backbone\": 0.0001, \"head\": 0.001}"
+    },
+    {
+      "section": "S10",
+      "check": "E6_L3.yaml: optimizer is AdamW",
+      "ok": true,
+      "detail": "AdamW"
+    },
+    {
+      "section": "S10",
+      "check": "E6_L3.yaml: every trainable parameter is covered exactly once",
+      "ok": true,
+      "detail": "covered=4,136,929 trainable=4,136,929"
+    },
+    {
+      "section": "S10",
+      "check": "E6_L3.yaml: weight decay 1e-4",
+      "ok": true,
+      "detail": "[0.0001, 0.0001]"
+    },
+    {
+      "section": "S10",
+      "check": "E6_L3.yaml: two parameter groups",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "section": "S10",
+      "check": "E6_L3.yaml: backbone lr 1e-4, head lr 1e-3",
+      "ok": true,
+      "detail": "{\"backbone\": 0.0001, \"head\": 0.001}"
+    },
+    {
+      "section": "S11",
+      "check": "scheduler is ReduceLROnPlateau",
+      "ok": true,
+      "detail": "ReduceLROnPlateau"
+    },
+    {
+      "section": "S11",
+      "check": "mode=min",
+      "ok": true,
+      "detail": "min"
+    },
+    {
+      "section": "S11",
+      "check": "factor=0.1",
+      "ok": true,
+      "detail": "0.1"
+    },
+    {
+      "section": "S11",
+      "check": "patience=3",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "section": "S11",
+      "check": "min_lr=1e-6 for every group",
+      "ok": true,
+      "detail": "[1e-06, 1e-06]"
+    },
+    {
+      "section": "S11",
+      "check": "constant metric lowers lr by factor 0.1",
+      "ok": true,
+      "detail": "start=[0.0001, 0.001] after=[1e-05, 0.0001]"
+    },
+    {
+      "section": "S11",
+      "check": "all parameter groups are reduced together",
+      "ok": true,
+      "detail": "[1e-05, 0.0001]"
+    },
+    {
+      "section": "S11",
+      "check": "reduction happened only after patience",
+      "ok": true,
+      "detail": "lr trace=[[0.0001, 0.001], [0.0001, 0.001], [0.0001, 0.001], [0.0001, 0.001], [1e-05, 0.0001], [1e-05, 0.0001]]"
+    },
+    {
+      "section": "S11",
+      "check": "lr never falls below 1e-6",
+      "ok": true,
+      "detail": "[1.0000000000000002e-06, 1.0000000000000002e-06]"
+    },
+    {
+      "section": "S12",
+      "check": "E1.yaml bs64 peak reserved",
+      "ok": true,
+      "detail": "alloc=727.4 MiB  reserved=1048.0 MiB  headroom=3047.7 MiB"
+    },
+    {
+      "section": "S12",
+      "check": "E2.yaml bs64 peak reserved",
+      "ok": true,
+      "detail": "alloc=1618.6 MiB  reserved=1778.0 MiB  headroom=2317.7 MiB"
+    },
+    {
+      "section": "S12",
+      "check": "E3.yaml bs64 peak reserved",
+      "ok": true,
+      "detail": "alloc=246.4 MiB  reserved=340.0 MiB  headroom=3755.7 MiB"
+    },
+    {
+      "section": "S12",
+      "check": "E4_L1.yaml bs64 peak reserved",
+      "ok": true,
+      "detail": "alloc=253.2 MiB  reserved=342.0 MiB  headroom=3753.7 MiB"
+    },
+    {
+      "section": "S12",
+      "check": "E4_L2.yaml bs64 peak reserved",
+      "ok": true,
+      "detail": "alloc=259.3 MiB  reserved=450.0 MiB  headroom=3645.7 MiB"
+    },
+    {
+      "section": "S12",
+      "check": "E4_L3.yaml bs64 peak reserved",
+      "ok": true,
+      "detail": "alloc=1618.5 MiB  reserved=1778.0 MiB  headroom=2317.7 MiB"
+    },
+    {
+      "section": "S12",
+      "check": "E5.yaml bs64 peak reserved",
+      "ok": true,
+      "detail": "alloc=253.3 MiB  reserved=346.0 MiB  headroom=3749.7 MiB"
+    },
+    {
+      "section": "S12",
+      "check": "E6_L1.yaml bs64 peak reserved",
+      "ok": true,
+      "detail": "alloc=262.5 MiB  reserved=446.0 MiB  headroom=3649.7 MiB"
+    },
+    {
+      "section": "S12",
+      "check": "E6_L2.yaml bs64 peak reserved",
+      "ok": true,
+      "detail": "alloc=277.3 MiB  reserved=382.0 MiB  headroom=3713.7 MiB"
+    },
+    {
+      "section": "S12",
+      "check": "E6_L3.yaml bs64 peak reserved",
+      "ok": true,
+      "detail": "alloc=1856.4 MiB  reserved=2038.0 MiB  headroom=2057.7 MiB"
+    },
+    {
+      "section": "S12",
+      "check": "E4_L3.yaml bs96 (probe) reserved",
+      "ok": true,
+      "detail": "reserved=2688.0 MiB  headroom=1407.7 MiB"
+    },
+    {
+      "section": "S12",
+      "check": "E4_L3.yaml bs128 (probe) reserved",
+      "ok": true,
+      "detail": "reserved=3528.0 MiB  headroom=567.7 MiB"
+    },
+    {
+      "section": "S12",
+      "check": "E6_L3.yaml bs96 (probe) reserved",
+      "ok": true,
+      "detail": "reserved=3104.0 MiB  headroom=991.7 MiB"
+    },
+    {
+      "section": "S12",
+      "check": "E6_L3.yaml bs128 (probe) exceeds memory",
+      "ok": true,
+      "detail": "OOM -- expected for a headroom probe, approved bs is 64"
+    },
+    {
+      "section": "S12",
+      "check": "E6_L2.yaml bs96 (probe) reserved",
+      "ok": true,
+      "detail": "reserved=668.0 MiB  headroom=3427.7 MiB"
+    },
+    {
+      "section": "S12",
+      "check": "E6_L2.yaml bs128 (probe) reserved",
+      "ok": true,
+      "detail": "reserved=694.0 MiB  headroom=3401.7 MiB"
+    },
+    {
+      "section": "S12",
+      "check": "E4 (L3, largest E4 variant) fits at the approved batch 64",
+      "ok": true,
+      "detail": "{\"batch_size\": 64, \"steps\": 3, \"model_mib\": 9.2, \"peak_alloc_mib\": 1618.5, \"peak_reserved_mib\": 1778.0, \"device_total_mib\": 4095.7, \"free_after_mib\": 530.2, \"headroom_mib\": 2317.7}"
+    },
+    {
+      "section": "S12",
+      "check": "E6 (L3, largest overall) fits at the approved batch 64",
+      "ok": true,
+      "detail": "{\"batch_size\": 64, \"steps\": 3, \"model_mib\": 16.0, \"peak_alloc_mib\": 1856.4, \"peak_reserved_mib\": 2038.0, \"device_total_mib\": 4095.7, \"free_after_mib\": 270.2, \"headroom_mib\": 2057.7}"
+    },
+    {
+      "section": "S13",
+      "check": "checkpoint written",
+      "ok": true,
+      "detail": "D:\\projet_dl\\.tmp\\verify_ckpt\\mid.pt"
+    },
+    {
+      "section": "S13",
+      "check": "sidecar JSON metadata written",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S13",
+      "check": "metadata holds epoch, best loss, config hash",
+      "ok": true,
+      "detail": "{\"epoch\": 1, \"best_val_loss\": 4.754731178283691, \"config_hash\": \"b441dc0579b967b7ce61247624dcd0cf1c0dcbb80967db9640854fdac090032a\"}"
+    },
+    {
+      "section": "S13",
+      "check": "payload has model/optimizer/scheduler/epoch/rng",
+      "ok": true,
+      "detail": "['best_val_loss', 'epoch', 'global_step', 'model', 'optimizer', 'rng', 'scheduler', 'train_loader_generator']"
+    },
+    {
+      "section": "S13",
+      "check": "restore reports epoch 1 and the saved best loss",
+      "ok": true,
+      "detail": "{\"epoch\": 1, \"global_step\": 0, \"best_val_loss\": 4.754731178283691, \"train_loader_generator\": null}"
+    },
+    {
+      "section": "S13",
+      "check": "restored model state_dict is bit-identical to the saved weights",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S13",
+      "check": "optimizer state (Adam moments, step count) restored",
+      "ok": true,
+      "detail": "step=1.0"
+    },
+    {
+      "section": "S13",
+      "check": "resumed step reproduces uninterrupted loss exactly",
+      "ok": true,
+      "detail": "4.5291748047 vs 4.5291748047"
+    },
+    {
+      "section": "S13",
+      "check": "resumed weights are bit-identical to uninterrupted run",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S13",
+      "check": "checkpoint restores onto CUDA device",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S14",
+      "check": "E1.yaml: loads and validates",
+      "ok": true,
+      "detail": "E1 e1/scratch/L0 max_epochs=50"
+    },
+    {
+      "section": "S14",
+      "check": "E2.yaml: loads and validates",
+      "ok": true,
+      "detail": "E2 mobilenet_v2/scratch/L0 max_epochs=50"
+    },
+    {
+      "section": "S14",
+      "check": "E3.yaml: loads and validates",
+      "ok": true,
+      "detail": "E3 mobilenet_v2/frozen/L0 max_epochs=30"
+    },
+    {
+      "section": "S14",
+      "check": "E4_L1.yaml: loads and validates",
+      "ok": true,
+      "detail": "E4 mobilenet_v2/finetune/L1 max_epochs=30"
+    },
+    {
+      "section": "S14",
+      "check": "E4_L2.yaml: loads and validates",
+      "ok": true,
+      "detail": "E4 mobilenet_v2/finetune/L2 max_epochs=30"
+    },
+    {
+      "section": "S14",
+      "check": "E4_L3.yaml: loads and validates",
+      "ok": true,
+      "detail": "E4 mobilenet_v2/finetune/L3 max_epochs=30"
+    },
+    {
+      "section": "S14",
+      "check": "E5.yaml: loads and validates",
+      "ok": true,
+      "detail": "E5 efficientnet_b0/frozen/L0 max_epochs=30"
+    },
+    {
+      "section": "S14",
+      "check": "E6_L1.yaml: loads and validates",
+      "ok": true,
+      "detail": "E6 efficientnet_b0/finetune/L1 max_epochs=30"
+    },
+    {
+      "section": "S14",
+      "check": "E6_L2.yaml: loads and validates",
+      "ok": true,
+      "detail": "E6 efficientnet_b0/finetune/L2 max_epochs=30"
+    },
+    {
+      "section": "S14",
+      "check": "E6_L3.yaml: loads and validates",
+      "ok": true,
+      "detail": "E6 efficientnet_b0/finetune/L3 max_epochs=30"
+    },
+    {
+      "section": "S14",
+      "check": "E1/E2 budget is 50 epochs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S14",
+      "check": "E3/E4/E5/E6 budget is 30 epochs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S14",
+      "check": "rejects image_size=160 (D1 is 128)",
+      "ok": true,
+      "detail": "ConfigError"
+    },
+    {
+      "section": "S14",
+      "check": "rejects batch_size=32 (D2 is 64)",
+      "ok": true,
+      "detail": "ConfigError"
+    },
+    {
+      "section": "S14",
+      "check": "rejects precision=amp (D3 is fp32)",
+      "ok": true,
+      "detail": "ConfigError"
+    },
+    {
+      "section": "S14",
+      "check": "rejects seed=43 (approved seed is 42)",
+      "ok": true,
+      "detail": "ConfigError"
+    },
+    {
+      "section": "S14",
+      "check": "rejects RRC scale (0.8,1.0) instead of (0.6,1.0)",
+      "ok": true,
+      "detail": "ConfigError"
+    },
+    {
+      "section": "S14",
+      "check": "rejects eval_resize_short=146 instead of 147",
+      "ok": true,
+      "detail": "ConfigError"
+    },
+    {
+      "section": "S14",
+      "check": "rejects dropout=0.5 (CP4 says 0.2)",
+      "ok": true,
+      "detail": "ConfigError"
+    },
+    {
+      "section": "S14",
+      "check": "rejects weight_decay=1e-3 (CP6 start is 1e-4)",
+      "ok": true,
+      "detail": "ConfigError"
+    },
+    {
+      "section": "S14",
+      "check": "rejects scheduler patience=5 (CP6 says 3)",
+      "ok": true,
+      "detail": "ConfigError"
+    },
+    {
+      "section": "S14",
+      "check": "rejects early-stopping patience=10 (CP6 says 8)",
+      "ok": true,
+      "detail": "ConfigError"
+    },
+    {
+      "section": "S14",
+      "check": "rejects E1 declared as pretrained",
+      "ok": true,
+      "detail": "ConfigError"
+    },
+    {
+      "section": "S14",
+      "check": "rejects max_epochs=80 for E1 (CP6 budget is 50)",
+      "ok": true,
+      "detail": "ConfigError"
+    },
+    {
+      "section": "S14",
+      "check": "negative test: ColorJitter values are enforced (D-Q4)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S14",
+      "check": "E1 resolved config uses the approved ColorJitter and flip=0.5",
+      "ok": true,
+      "detail": "{\"brightness\": 0.2, \"contrast\": 0.2, \"saturation\": 0.2, \"hue\": 0.02}"
+    },
+    {
+      "section": "S14",
+      "check": "positive control: unmodified E1 config still valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S15",
+      "check": "confusion matrix orientation (rows=true, cols=pred)",
+      "ok": true,
+      "detail": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "section": "S15",
+      "check": "top-1 accuracy = 2/4",
+      "ok": true,
+      "detail": "0.5"
+    },
+    {
+      "section": "S15",
+      "check": "macro F1 = (1 + 0 + 0.5)/3",
+      "ok": true,
+      "detail": "0.5"
+    },
+    {
+      "section": "S15",
+      "check": "per-class recall matches hand computation",
+      "ok": true,
+      "detail": "[1.0, 0.0, 0.5]"
+    },
+    {
+      "section": "S15",
+      "check": "per-class precision matches hand computation",
+      "ok": true,
+      "detail": "[1.0, 0.0, 0.5]"
+    },
+    {
+      "section": "S15",
+      "check": "top-1 hits = 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S15",
+      "check": "top-k correctness counts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S15",
+      "check": "constant predictor on 101 classes gives top1 = 5/500",
+      "ok": true,
+      "detail": "0.01"
+    },
+    {
+      "section": "S16",
+      "check": "interrupted 1-epoch run exits 0",
+      "ok": true,
+      "detail": "exit 0"
+    },
+    {
+      "section": "S16",
+      "check": "exactly one run directory created",
+      "ok": true,
+      "detail": "['E1_scratch_L0_20261117-221343_b441dc05']"
+    },
+    {
+      "section": "S16",
+      "check": "checkpoint, config and model metadata present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S16",
+      "check": "first run wrote one metrics row (epoch 1, global_step 8)",
+      "ok": true,
+      "detail": "[('1', '8')]"
+    },
+    {
+      "section": "S16",
+      "check": "epoch-1 checkpoint stores optimizer step 8",
+      "ok": true,
+      "detail": "step=8.0"
+    },
+    {
+      "section": "S16",
+      "check": "resume exits 0",
+      "ok": true,
+      "detail": "exit 0"
+    },
+    {
+      "section": "S16",
+      "check": "resume did NOT create a second run directory",
+      "ok": true,
+      "detail": "['E1_scratch_L0_20261117-221343_b441dc05']"
+    },
+    {
+      "section": "S16",
+      "check": "config_resolved.json was not rewritten",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S16",
+      "check": "model.json was not rewritten",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S16",
+      "check": "train.log records the resume and is appended to",
+      "ok": true,
+      "detail": "2208 bytes, 2 run banners"
+    },
+    {
+      "section": "S16",
+      "check": "resume_events.jsonl records epoch 1 / global_step 8",
+      "ok": true,
+      "detail": "[{'timestamp': '2026-11-17T22:14:21', 'checkpoint': 'D:\\\\projet_dl\\\\.tmp\\\\verify_resume\\\\interrupted\\\\E1_scratch_L0_20261117-221343_b441dc05\\\\checkpoints\\\\last.pt', 'epoch': 1, 'global_step': 8, 'best_val_loss': 4.614179849624634}]"
+    },
+    {
+      "section": "S16",
+      "check": "metrics.csv appended, not duplicated (2 rows, epochs 1-2)",
+      "ok": true,
+      "detail": "[('1', '8'), ('2', '16')]"
+    },
+    {
+      "section": "S16",
+      "check": "global_step continues 8 -> 16 (never reset)",
+      "ok": true,
+      "detail": "['8', '16']"
+    },
+    {
+      "section": "S16",
+      "check": "resumed checkpoint at epoch 2 / global_step 16",
+      "ok": true,
+      "detail": "epoch=2 global_step=16"
+    },
+    {
+      "section": "S16",
+      "check": "optimizer step count continued to 16 (no reset)",
+      "ok": true,
+      "detail": "step=16.0"
+    },
+    {
+      "section": "S16",
+      "check": "summary.json reflects both epochs",
+      "ok": true,
+      "detail": "{\"best_val_loss\": 4.556974172592163, \"epochs_run\": 2, \"global_step\": 16}"
+    },
+    {
+      "section": "S16",
+      "check": "best.pt and last.pt both present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S16",
+      "check": "checkpoint from a different config is refused (exit 3)",
+      "ok": true,
+      "detail": "exit 3"
+    },
+    {
+      "section": "S16",
+      "check": "checkpoint captured the train-loader generator state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S16",
+      "check": "sample order is reproduced after a fresh worker pool",
+      "ok": true,
+      "detail": "ad7facb2586fc6e9 vs ad7facb2586fc6e9"
+    },
+    {
+      "section": "S16",
+      "check": "augmentation-stream divergence measured (informational)",
+      "ok": true,
+      "detail": "continuous 549ad39d89b06cef / resumed 3f5aa350c0949f18"
+    },
+    {
+      "section": "S16",
+      "check": "continuous 2-epoch reference run exits 0",
+      "ok": true,
+      "detail": "exit 0"
+    },
+    {
+      "section": "S16",
+      "check": "resumed run reaches the same epoch/global_step as continuous",
+      "ok": true,
+      "detail": "continuous 2/16 vs resumed 2/16"
+    },
+    {
+      "section": "S16",
+      "check": "resume weight divergence measured (informational)",
+      "ok": true,
+      "detail": "max|dW|=6.689e-01"
+    },
+    {
+      "section": "S17",
+      "check": "official set is exactly the six approved experiments",
+      "ok": true,
+      "detail": "['E1', 'E2', 'E3', 'E4_L3', 'E5', 'E6_L3']"
+    },
+    {
+      "section": "S17",
+      "check": "E1: official flag matches the approved set",
+      "ok": true,
+      "detail": "official=True"
+    },
+    {
+      "section": "S17",
+      "check": "E1: signature matches OFFICIAL_SIGNATURES",
+      "ok": true,
+      "detail": "('e1', 'scratch', 'L0') vs ('e1', 'scratch', 'L0')"
+    },
+    {
+      "section": "S17",
+      "check": "E2: official flag matches the approved set",
+      "ok": true,
+      "detail": "official=True"
+    },
+    {
+      "section": "S17",
+      "check": "E2: signature matches OFFICIAL_SIGNATURES",
+      "ok": true,
+      "detail": "('mobilenet_v2', 'scratch', 'L0') vs ('mobilenet_v2', 'scratch', 'L0')"
+    },
+    {
+      "section": "S17",
+      "check": "E3: official flag matches the approved set",
+      "ok": true,
+      "detail": "official=True"
+    },
+    {
+      "section": "S17",
+      "check": "E3: signature matches OFFICIAL_SIGNATURES",
+      "ok": true,
+      "detail": "('mobilenet_v2', 'frozen', 'L0') vs ('mobilenet_v2', 'frozen', 'L0')"
+    },
+    {
+      "section": "S17",
+      "check": "E4_L1: official flag matches the approved set",
+      "ok": true,
+      "detail": "official=False"
+    },
+    {
+      "section": "S17",
+      "check": "E4_L2: official flag matches the approved set",
+      "ok": true,
+      "detail": "official=False"
+    },
+    {
+      "section": "S17",
+      "check": "E4_L3: official flag matches the approved set",
+      "ok": true,
+      "detail": "official=True"
+    },
+    {
+      "section": "S17",
+      "check": "E4_L3: signature matches OFFICIAL_SIGNATURES",
+      "ok": true,
+      "detail": "('mobilenet_v2', 'finetune', 'L3') vs ('mobilenet_v2', 'finetune', 'L3')"
+    },
+    {
+      "section": "S17",
+      "check": "E5: official flag matches the approved set",
+      "ok": true,
+      "detail": "official=True"
+    },
+    {
+      "section": "S17",
+      "check": "E5: signature matches OFFICIAL_SIGNATURES",
+      "ok": true,
+      "detail": "('efficientnet_b0', 'frozen', 'L0') vs ('efficientnet_b0', 'frozen', 'L0')"
+    },
+    {
+      "section": "S17",
+      "check": "E6_L1: official flag matches the approved set",
+      "ok": true,
+      "detail": "official=False"
+    },
+    {
+      "section": "S17",
+      "check": "E6_L2: official flag matches the approved set",
+      "ok": true,
+      "detail": "official=False"
+    },
+    {
+      "section": "S17",
+      "check": "E6_L3: official flag matches the approved set",
+      "ok": true,
+      "detail": "official=True"
+    },
+    {
+      "section": "S17",
+      "check": "E6_L3: signature matches OFFICIAL_SIGNATURES",
+      "ok": true,
+      "detail": "('efficientnet_b0', 'finetune', 'L3') vs ('efficientnet_b0', 'finetune', 'L3')"
+    },
+    {
+      "section": "S17",
+      "check": "E4_L3.yaml: L3 slice covers all 19 backbone blocks",
+      "ok": true,
+      "detail": "slice [0:19], len(features)=19"
+    },
+    {
+      "section": "S17",
+      "check": "E4_L3.yaml: every backbone parameter is trainable",
+      "ok": true,
+      "detail": "2,223,872 backbone parameters"
+    },
+    {
+      "section": "S17",
+      "check": "E4_L3.yaml: classification head is trainable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S17",
+      "check": "E6_L3.yaml: L3 slice covers all 9 backbone blocks",
+      "ok": true,
+      "detail": "slice [0:9], len(features)=9"
+    },
+    {
+      "section": "S17",
+      "check": "E6_L3.yaml: every backbone parameter is trainable",
+      "ok": true,
+      "detail": "4,007,548 backbone parameters"
+    },
+    {
+      "section": "S17",
+      "check": "E6_L3.yaml: classification head is trainable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S17",
+      "check": "train.py refuses E4_L1 without --allow-nonofficial (exit 5)",
+      "ok": true,
+      "detail": "exit 5"
+    },
+    {
+      "section": "S17",
+      "check": "train.py accepts official E1 (dry run, exit 0)",
+      "ok": true,
+      "detail": "exit 0"
+    },
+    {
+      "section": "S17",
+      "check": "--epochs without --smoke is rejected (CP6 budget binding)",
+      "ok": true,
+      "detail": "exit 2"
+    },
+    {
+      "section": "S18",
+      "check": "default stop threshold is 94 C",
+      "ok": true,
+      "detail": "94.0"
+    },
+    {
+      "section": "S18",
+      "check": "query_gpu returns temperature/util/memory fields",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S18",
+      "check": "93.9 C does not trigger the stop",
+      "ok": true,
+      "detail": "max=93.9"
+    },
+    {
+      "section": "S18",
+      "check": "94.0 C triggers ThermalStop with the measured temperature",
+      "ok": true,
+      "detail": "GPU reached 94 degC (at threshold) with a stop threshold of 94 degC"
+    },
+    {
+      "section": "S18",
+      "check": "in-loop cadence samples step 1 plus every 100 steps (3/250)",
+      "ok": true,
+      "detail": "3 samples"
+    },
+    {
+      "section": "S18",
+      "check": "monitor tracks the maximum temperature seen",
+      "ok": true,
+      "detail": "{\"threshold_c\": 94.0, \"max_temperature_c\": 77.0, \"samples\": 3, \"last\": {\"temperature_c\": 71.0, \"utilization_pct\": 1.0, \"memory_used_mib\": 10.0, \"memory_total_mib\": 4096.0}}"
+    },
+    {
+      "section": "S18",
+      "check": "over-temperature pre-flight exits 4 without training",
+      "ok": true,
+      "detail": "exit 4"
+    },
+    {
+      "section": "S18",
+      "check": "thermal_stop.json records the threshold and location",
+      "ok": true,
+      "detail": "[WindowsPath('D:/projet_dl/.tmp/verify_thermal/E1_scratch_L0_20261117-221643_b441dc05/thermal_stop.json')]"
+    },
+    {
+      "section": "S18",
+      "check": "monitor_gpu.py writes a timestamped thermal CSV",
+      "ok": true,
+      "detail": "exit 0, 6 rows"
+    },
+    {
+      "section": "S19",
+      "check": "metrics.csv carries every per-epoch dashboard field",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "section": "S19",
+      "check": "two per-epoch rows with monotone global_step",
+      "ok": true,
+      "detail": "[('1', '8', '30.353'), ('2', '16', '28.334')]"
+    },
+    {
+      "section": "S19",
+      "check": "metric values are in range and learning rate is logged",
+      "ok": true,
+      "detail": "[('0.015625', '0.078125', '0.001'), ('0.0', '0.117188', '0.001')]"
+    },
+    {
+      "section": "S19",
+      "check": "summary.json holds best loss, epoch count and step count",
+      "ok": true,
+      "detail": "['best_val_loss', 'epochs_run', 'global_step', 'history', 'stopped_early', 'thermal']"
+    },
+    {
+      "section": "S19",
+      "check": "thermal summary is attached to the run",
+      "ok": true,
+      "detail": "{\"threshold_c\": 94.0, \"max_temperature_c\": 62.0, \"samples\": 3, \"last\": {\"timestamp\": \"2026-11-17T22:14:45\", \"temperature_c\": 61.0, \"utilization_pct\": 41.0, \"memory_used_mib\": 2501.0, \"memory_total_mib"
+    },
+    {
+      "section": "S19",
+      "check": "evaluate.py exits 0 on validation",
+      "ok": true,
+      "detail": "exit 0"
+    },
+    {
+      "section": "S19",
+      "check": "eval_val.json, confusion matrix and predictions exist",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S19",
+      "check": "eval JSON reports n=7575 val images with top1/top5/F1",
+      "ok": true,
+      "detail": "{\"n\": 7575, \"top1\": 0.02693069306930693, \"top5\": 0.10521452145214522, \"macro_f1\": 0.009324989749995054}"
+    },
+    {
+      "section": "S19",
+      "check": "confusion matrix is 101x101 with 101 class names",
+      "ok": true,
+      "detail": "101x101"
+    },
+    {
+      "section": "S19",
+      "check": "eval JSON records the checkpoint epoch and config hash",
+      "ok": true,
+      "detail": "epoch=2"
+    },
+    {
+      "section": "S19",
+      "check": "predictions CSV has the dashboard columns",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "S19",
+      "check": "one prediction row per validation image",
+      "ok": true,
+      "detail": "7575"
+    },
+    {
+      "section": "S19",
+      "check": "prediction rows are well formed",
+      "ok": true,
+      "detail": "labels 0-100, prob 0-1, 5 top-k classes"
+    },
+    {
+      "section": "S19",
+      "check": "correct flags agree with the reported top-1 accuracy",
+      "ok": true,
+      "detail": "204/7575"
+    },
+    {
+      "section": "S19",
+      "check": "test split refused without --confirm-final-test (exit 2)",
+      "ok": true,
+      "detail": "exit 2"
+    },
+    {
+      "section": "S19",
+      "check": "no test predictions were written",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "memory": {
+    "E1.yaml@bs64": {
+      "batch_size": 64,
+      "steps": 3,
+      "model_mib": 4.6,
+      "peak_alloc_mib": 727.4,
+      "peak_reserved_mib": 1048.0,
+      "device_total_mib": 4095.7,
+      "free_after_mib": 1260.2,
+      "headroom_mib": 3047.7
+    },
+    "E2.yaml@bs64": {
+      "batch_size": 64,
+      "steps": 3,
+      "model_mib": 9.2,
+      "peak_alloc_mib": 1618.6,
+      "peak_reserved_mib": 1778.0,
+      "device_total_mib": 4095.7,
+      "free_after_mib": 530.2,
+      "headroom_mib": 2317.7
+    },
+    "E3.yaml@bs64": {
+      "batch_size": 64,
+      "steps": 3,
+      "model_mib": 9.2,
+      "peak_alloc_mib": 246.4,
+      "peak_reserved_mib": 340.0,
+      "device_total_mib": 4095.7,
+      "free_after_mib": 1968.2,
+      "headroom_mib": 3755.7
+    },
+    "E4_L1.yaml@bs64": {
+      "batch_size": 64,
+      "steps": 3,
+      "model_mib": 9.2,
+      "peak_alloc_mib": 253.2,
+      "peak_reserved_mib": 342.0,
+      "device_total_mib": 4095.7,
+      "free_after_mib": 1966.2,
+      "headroom_mib": 3753.7
+    },
+    "E4_L2.yaml@bs64": {
+      "batch_size": 64,
+      "steps": 3,
+      "model_mib": 9.2,
+      "peak_alloc_mib": 259.3,
+      "peak_reserved_mib": 450.0,
+      "device_total_mib": 4095.7,
+      "free_after_mib": 1858.2,
+      "headroom_mib": 3645.7
+    },
+    "E4_L3.yaml@bs64": {
+      "batch_size": 64,
+      "steps": 3,
+      "model_mib": 9.2,
+      "peak_alloc_mib": 1618.5,
+      "peak_reserved_mib": 1778.0,
+      "device_total_mib": 4095.7,
+      "free_after_mib": 530.2,
+      "headroom_mib": 2317.7
+    },
+    "E5.yaml@bs64": {
+      "batch_size": 64,
+      "steps": 3,
+      "model_mib": 16.0,
+      "peak_alloc_mib": 253.3,
+      "peak_reserved_mib": 346.0,
+      "device_total_mib": 4095.7,
+      "free_after_mib": 1962.2,
+      "headroom_mib": 3749.7
+    },
+    "E6_L1.yaml@bs64": {
+      "batch_size": 64,
+      "steps": 3,
+      "model_mib": 16.0,
+      "peak_alloc_mib": 262.5,
+      "peak_reserved_mib": 446.0,
+      "device_total_mib": 4095.7,
+      "free_after_mib": 1862.2,
+      "headroom_mib": 3649.7
+    },
+    "E6_L2.yaml@bs64": {
+      "batch_size": 64,
+      "steps": 3,
+      "model_mib": 16.0,
+      "peak_alloc_mib": 277.3,
+      "peak_reserved_mib": 382.0,
+      "device_total_mib": 4095.7,
+      "free_after_mib": 1926.2,
+      "headroom_mib": 3713.7
+    },
+    "E6_L3.yaml@bs64": {
+      "batch_size": 64,
+      "steps": 3,
+      "model_mib": 16.0,
+      "peak_alloc_mib": 1856.4,
+      "peak_reserved_mib": 2038.0,
+      "device_total_mib": 4095.7,
+      "free_after_mib": 270.2,
+      "headroom_mib": 2057.7
+    },
+    "E4_L3.yaml@bs96": {
+      "batch_size": 96,
+      "steps": 3,
+      "model_mib": 9.2,
+      "peak_alloc_mib": 2418.9,
+      "peak_reserved_mib": 2688.0,
+      "device_total_mib": 4095.7,
+      "free_after_mib": 0.0,
+      "headroom_mib": 1407.7
+    },
+    "E4_L3.yaml@bs128": {
+      "batch_size": 128,
+      "steps": 3,
+      "model_mib": 9.2,
+      "peak_alloc_mib": 3186.7,
+      "peak_reserved_mib": 3528.0,
+      "device_total_mib": 4095.7,
+      "free_after_mib": 0.0,
+      "headroom_mib": 567.7
+    },
+    "E6_L3.yaml@bs96": {
+      "batch_size": 96,
+      "steps": 3,
+      "model_mib": 16.0,
+      "peak_alloc_mib": 2738.6,
+      "peak_reserved_mib": 3104.0,
+      "device_total_mib": 4095.7,
+      "free_after_mib": 0.0,
+      "headroom_mib": 991.7
+    },
+    "E6_L3.yaml@bs128": {
+      "error": "OOM"
+    },
+    "E6_L2.yaml@bs96": {
+      "batch_size": 96,
+      "steps": 3,
+      "model_mib": 16.0,
+      "peak_alloc_mib": 388.1,
+      "peak_reserved_mib": 668.0,
+      "device_total_mib": 4095.7,
+      "free_after_mib": 1640.2,
+      "headroom_mib": 3427.7
+    },
+    "E6_L2.yaml@bs128": {
+      "batch_size": 128,
+      "steps": 3,
+      "model_mib": 16.0,
+      "peak_alloc_mib": 497.3,
+      "peak_reserved_mib": 694.0,
+      "device_total_mib": 4095.7,
+      "free_after_mib": 1614.2,
+      "headroom_mib": 3401.7
+    }
+  }
+}
