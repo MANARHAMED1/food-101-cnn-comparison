@@ -166,3 +166,40 @@ Verified before use: `py_compile` clean, `query_system()` returns plausible
 values (15.85 GiB total RAM, 33.8 GiB free on D:), monitor writes the new
 columns. A 3600 s standalone monitor was started mid-E1 so the last E1 epochs
 also carry RAM/disk evidence (`outputs/runs/E1_..._b441dc05/monitor_system.csv`).
+
+## 2026-11-30 - Complete project documentation set
+
+Documentation-only change. No Python source, YAML config, checkpoint, dataset,
+`outputs/` artefact or benchmark result was modified. No training was run. The
+five files below were written from the implementation and the recorded
+artefacts, not from earlier summaries; where an earlier report was wrong, the
+correction in `docs/ERRATA.md` was used.
+
+| File | Content |
+|---|---|
+| `docs/PROJECT_COMPLETE_DOCUMENTATION.md` | 13-chapter main report: overview, dataset/preprocessing, architectures, DL foundations, six experiments, training lifecycle, Phase 0 benchmarking, execution, testing, results, reproducibility/troubleshooting, file inventory, glossary/learning guide |
+| `docs/PROJECT_DIRECTORY_MAP.md` | Every committed file by area, local-only artefacts, run inventory, evidence map and integrity rules |
+| `docs/EXECUTION_GUIDE.md` | Verified PowerShell commands and argument tables for train, evaluate, queue, monitor, verification, dashboard and tests |
+| `docs/DEEP_LEARNING_GLOSSARY.md` | Plain-language definitions with project examples, formula sheet, five-week learning path and self-test |
+| `docs/PROJECT_ARCHITECTURE.md` | Mermaid diagrams for system context, layers, data path, training/resume sequences, run lifecycle, evaluation, queue, dashboard and runtime topology |
+
+Evidence used and cross-checked:
+
+- source: `src/food101/**`, `scripts/**`, `dashboard/**`;
+- configs: all ten `configs/*.yaml`;
+- results: `outputs/runs/*/summary.json`, `metrics.csv`, `model.json`,
+  `outputs/eval/test/*/eval_test.json`;
+- reports and CSVs: `docs/FINAL_EVALUATION_REPORT.md`,
+  `docs/SCIENTIFIC_AUDIT_REPORT.md`, `docs/QUEUE_FINAL_REPORT.json`,
+  `docs/PHASE0_REVIEW.md`, `docs/GPU_PERFORMANCE_REPORT.md`,
+  `docs/GPU_STABILITY_REPORT.md`, `docs/DATASET_INSPECTION.md`,
+  `docs/HARDWARE_INSPECTION.md`, `docs/ERRATA.md`.
+
+Corrections made while cross-checking:
+
+| Claim checked | Recorded value used |
+|---|---|
+| E1 peak reserved VRAM | 1,054 MiB (not 1,812 MiB; 1,812 MiB is E2/E4) |
+| E3 epoch 23 duration | 10,044 s (metrics.csv), not 10,035 s |
+| Total training time, all six runs | 41,021.0 s (11 h 23 m 41 s); the E2-E6 queue alone is 32,279.4 s (8 h 58 m) |
+| E1 `metrics.csv` columns | E1 has no RAM/disk columns at all; later runs do |
