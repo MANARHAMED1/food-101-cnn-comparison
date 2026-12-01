@@ -1,0 +1,11 @@
+rank,true_class,pred_class,count,true_class_f1,pred_class_f1
+1,filet_mignon,steak,52,0.578616,0.473968
+2,tuna_tartare,beef_tartare,51,0.559809,0.674457
+3,steak,filet_mignon,40,0.473968,0.578616
+4,poutine,french_fries,30,0.765217,0.825784
+5,chocolate_cake,chocolate_mousse,30,0.665272,0.578544
+6,baby_back_ribs,steak,30,0.733032,0.473968
+7,prime_rib,steak,28,0.837113,0.473968
+8,bruschetta,caprese_salad,25,0.592437,0.697674
+9,pork_chop,grilled_salmon,24,0.504587,0.647482
+10,pancakes,french_toast,23,0.784810,0.596491
